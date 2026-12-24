@@ -90,13 +90,13 @@ export function UpdateIdModal({
               type="text"
               autoFocus
               autoComplete="off"
-              autoCapitalize="characters"
+              autoCapitalize="none"
               spellCheck={false}
               value={value}
-              onChange={(e) => setValue(e.target.value.toUpperCase())}
-              placeholder="Contoh: WDPARAH17"
+              onChange={(e) => setValue(e.target.value)}
+              placeholder="Contoh: wdparah17"
               maxLength={32}
-              className="w-full rounded-xl border border-[#1e355e] bg-[#060d1d] px-4 py-3 text-sm font-bold tracking-wide text-white uppercase placeholder:font-medium placeholder:normal-case placeholder:text-slate-500 focus:border-[#38bdf8] focus:outline-none"
+              className="w-full rounded-xl border border-[#1e355e] bg-[#060d1d] px-4 py-3 text-sm font-bold tracking-wide text-white placeholder:font-medium placeholder:text-slate-500 focus:border-[#38bdf8] focus:outline-none"
             />
           </div>
 

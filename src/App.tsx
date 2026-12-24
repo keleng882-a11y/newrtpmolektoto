@@ -4,9 +4,6 @@ import { FloatingBackground } from './components/FloatingBackground';
 import { GameCard } from './components/GameCard';
 import { PlayGameModal } from './components/Modals';
 import {
-  DEFAULT_GAMES,
-  DEFAULT_UPDATE_LABEL,
-  DEFAULT_USER_ID,
   formatWibNow,
   loadGameCatalog,
   pickRandomGamePair,
@@ -14,45 +11,27 @@ import {
   type GameWithRtp,
 } from './data/games';
 
-const STORAGE_KEY = 'molektoto_rtp_state_v3';
+const STORAGE_KEY = 'molektoto_rtp_state_v4';
 const RTP_EXTERNAL_URL = 'https://rtpmolek-gacor.vipgg.workers.dev/';
 const LOGIN_EXTERNAL_URL = 'https://molektoto01a.com/';
-const ID_LOCK_DURATION_MS = 30 * 60 * 1000; // 30 menit
+const ID_LOCK_DURATION_MS = 20 * 60 * 1000; // 20 menit
 const ID_DISPLAY_TIMEOUT_MS = 60 * 1000; // 1 menit otomatis hilang
 
 interface CachedIdEntry {
+  displayId?: string;
   games: GameWithRtp[];
   updatedAt: string;
   generatedAt: number;
 }
 
 interface StoredState {
-  activeId: string;
-  recentIds: string[];
   entries: Record<string, CachedIdEntry>;
-  lastSearchedAt?: number;
 }
 
-function createDefaultState(): StoredState {
-  const now = Date.now();
-  return {
-    activeId: DEFAULT_USER_ID,
-    recentIds: [DEFAULT_USER_ID],
-    entries: {
-      [DEFAULT_USER_ID]: {
-        games: DEFAULT_GAMES,
-        updatedAt: formatWibNow(new Date(now)),
-        generatedAt: now,
-      },
-    },
-    lastSearchedAt: now,
-  };
-}
-
-function loadInitialState(): StoredState {
+function loadStoredEntries(): Record<string, CachedIdEntry> {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createDefaultState();
+    if (!raw) return {};
 
     const parsed = JSON.parse(raw) as Partial<StoredState>;
     const entries: Record<string, CachedIdEntry> = {};
@@ -67,72 +46,42 @@ function loadInitialState(): StoredState {
           typeof value.updatedAt === 'string' &&
           typeof value.generatedAt === 'number'
         ) {
-          entries[key.toUpperCase()] = {
+          entries[key.toLowerCase()] = {
+            displayId: typeof value.displayId === 'string' ? value.displayId : key,
             games: value.games as GameWithRtp[],
-            updatedAt:
-              value.updatedAt === DEFAULT_UPDATE_LABEL
-                ? formatWibNow(new Date(value.generatedAt))
-                : value.updatedAt,
+            updatedAt: value.updatedAt,
             generatedAt: value.generatedAt,
           };
         }
       }
     }
 
-    if (Object.keys(entries).length === 0) {
-      return createDefaultState();
-    }
-
-    const rawActive =
-      typeof parsed.activeId === 'string' && parsed.activeId.trim()
-        ? parsed.activeId.trim().toUpperCase()
-        : DEFAULT_USER_ID;
-    const activeId = entries[rawActive] ? rawActive : Object.keys(entries)[0];
-    const recentIds = Array.isArray(parsed.recentIds)
-      ? parsed.recentIds
-          .filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
-          .map((item) => item.trim().toUpperCase())
-          .slice(0, 5)
-      : [activeId];
-
-    const lastSearchedAt =
-      typeof parsed.lastSearchedAt === 'number' ? parsed.lastSearchedAt : undefined;
-
-    return { activeId, recentIds, entries, lastSearchedAt };
+    return entries;
   } catch {
-    return createDefaultState();
+    return {};
   }
 }
 
 export default function App() {
-  const initial = useMemo(() => loadInitialState(), []);
-  const initialDisplayVisible = useMemo(() => {
-    if (!initial.lastSearchedAt) return false;
-    return Date.now() - initial.lastSearchedAt < ID_DISPLAY_TIMEOUT_MS;
-  }, [initial.lastSearchedAt]);
-
-  const [activeId, setActiveId] = useState(initial.activeId);
-  const [inputId, setInputId] = useState(initialDisplayVisible ? initial.activeId : '');
-  const [showIdDisplay, setShowIdDisplay] = useState(initialDisplayVisible);
-  const [lastSearchedAt, setLastSearchedAt] = useState<number | undefined>(initial.lastSearchedAt);
-  const [recentIds, setRecentIds] = useState<string[]>(initial.recentIds);
-  const [entries, setEntries] = useState<Record<string, CachedIdEntry>>(initial.entries);
+  const initialEntries = useMemo(() => loadStoredEntries(), []);
+  // Always start empty on every page load/refresh until the user searches an ID
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [inputId, setInputId] = useState('');
+  const [lastSearchedAt, setLastSearchedAt] = useState<number | undefined>(undefined);
+  const [entries, setEntries] = useState<Record<string, CachedIdEntry>>(initialEntries);
   const [catalog, setCatalog] = useState<CatalogItem[]>([]);
   const [isSwapping, setIsSwapping] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
+  const [defaultWibTime] = useState(() => formatWibNow());
 
   const [selectedGame, setSelectedGame] = useState<GameWithRtp | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const swapTimerRef = useRef<number | null>(null);
   const hideIdTimerRef = useRef<number | null>(null);
 
-  const currentEntry: CachedIdEntry = entries[activeId] ?? {
-    games: DEFAULT_GAMES,
-    updatedAt: formatWibNow(),
-    generatedAt: Date.now(),
-  };
-  const games = currentEntry.games;
-  const updatedAt = currentEntry.updatedAt;
+  const currentEntry = activeId ? entries[activeId.toLowerCase()] : undefined;
+  const games = currentEntry?.games ?? [];
+  const updatedAt = currentEntry?.updatedAt ?? defaultWibTime;
 
   useEffect(() => {
     let active = true;
@@ -153,25 +102,28 @@ export default function App() {
     };
   }, []);
 
-  // Automatically clear the input box & hide ID Aktif 1 minute after a search
+  // Automatically clear input, hide ID Aktif, and clear displayed games 1 minute after a search
   useEffect(() => {
     if (hideIdTimerRef.current !== null) {
       window.clearTimeout(hideIdTimerRef.current);
       hideIdTimerRef.current = null;
     }
-    if (!showIdDisplay || !lastSearchedAt) return;
+    if (!activeId || !lastSearchedAt) return;
+
+    const clearView = () => {
+      setInputId((curr) => (curr.trim().toLowerCase() === activeId.toLowerCase() ? '' : curr));
+      setActiveId(null);
+      setLastSearchedAt(undefined);
+      setSelectedGame(null);
+    };
 
     const remaining = ID_DISPLAY_TIMEOUT_MS - (Date.now() - lastSearchedAt);
     if (remaining <= 0) {
-      setShowIdDisplay(false);
-      setInputId((curr) => (curr.trim().toUpperCase() === activeId ? '' : curr));
+      clearView();
       return;
     }
 
-    hideIdTimerRef.current = window.setTimeout(() => {
-      setShowIdDisplay(false);
-      setInputId((curr) => (curr.trim().toUpperCase() === activeId ? '' : curr));
-    }, remaining);
+    hideIdTimerRef.current = window.setTimeout(clearView, remaining);
 
     return () => {
       if (hideIdTimerRef.current !== null) {
@@ -179,32 +131,31 @@ export default function App() {
         hideIdTimerRef.current = null;
       }
     };
-  }, [showIdDisplay, lastSearchedAt, activeId]);
+  }, [activeId, lastSearchedAt]);
 
   useEffect(() => {
     try {
-      const payload: StoredState = { activeId, recentIds, entries, lastSearchedAt };
+      const payload: StoredState = { entries };
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // Ignore storage errors in restricted environments
     }
-  }, [activeId, recentIds, entries, lastSearchedAt]);
+  }, [entries]);
 
   const applyUserId = async (rawId: string) => {
-    const cleaned = rawId.trim().toUpperCase();
+    const cleaned = rawId.trim();
     if (!cleaned) {
       inputRef.current?.focus();
       return;
     }
 
+    const cacheKey = cleaned.toLowerCase();
     const currentTime = Date.now();
     setActiveId(cleaned);
     setInputId(cleaned);
-    setShowIdDisplay(true);
     setLastSearchedAt(currentTime);
-    setRecentIds((prev) => [cleaned, ...prev.filter((id) => id !== cleaned)].slice(0, 5));
 
-    const existing = entries[cleaned];
+    const existing = entries[cacheKey];
     if (existing && currentTime - existing.generatedAt < ID_LOCK_DURATION_MS) {
       return;
     }
@@ -216,7 +167,7 @@ export default function App() {
       setCatalog(sourceCatalog);
     }
 
-    const excludeTitles = existing ? existing.games.map((g) => g.title) : games.map((g) => g.title);
+    const excludeTitles = existing ? existing.games.map((g) => g.title) : [];
 
     if (swapTimerRef.current !== null) {
       window.clearTimeout(swapTimerRef.current);
@@ -229,7 +180,8 @@ export default function App() {
 
       setEntries((prev) => ({
         ...prev,
-        [cleaned]: {
+        [cacheKey]: {
+          displayId: cleaned,
           games: nextGames,
           updatedAt: nextUpdatedAt,
           generatedAt: freshTime,
@@ -336,13 +288,13 @@ export default function App() {
                 id="username-id-input"
                 type="text"
                 autoComplete="off"
-                autoCapitalize="characters"
+                autoCapitalize="none"
                 spellCheck={false}
                 value={inputId}
-                onChange={(e) => setInputId(e.target.value.toUpperCase())}
+                onChange={(e) => setInputId(e.target.value)}
                 placeholder="Masukkan Username / ID"
                 maxLength={32}
-                className="min-h-[46px] flex-1 rounded-[12px] border border-[#2d5da8]/80 bg-[#091732]/95 px-4 text-[14px] font-extrabold tracking-[0.025em] text-white uppercase shadow-[inset_0_2px_6px_rgba(0,0,0,0.35)] placeholder:font-medium placeholder:normal-case placeholder:text-sky-200/45 transition-all focus:border-[#5cd0ff] focus:shadow-[inset_0_2px_6px_rgba(0,0,0,0.35),0_0_18px_rgba(56,189,248,0.28)] focus:outline-none"
+                className="min-h-[46px] flex-1 rounded-[12px] border border-[#2d5da8]/80 bg-[#091732]/95 px-4 text-[14px] font-extrabold tracking-[0.015em] text-white shadow-[inset_0_2px_6px_rgba(0,0,0,0.35)] placeholder:font-medium placeholder:text-sky-200/45 transition-all focus:border-[#5cd0ff] focus:shadow-[inset_0_2px_6px_rgba(0,0,0,0.35),0_0_18px_rgba(56,189,248,0.28)] focus:outline-none"
               />
 
               <button
@@ -361,7 +313,7 @@ export default function App() {
           </form>
 
           <div className="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] sm:text-[12.5px]">
-            {showIdDisplay && (
+            {activeId && (
               <>
                 <span className="text-sky-200/75">
                   ID Aktif:{' '}
@@ -381,20 +333,58 @@ export default function App() {
         </div>
       </section>
 
-      {/* Centerpiece Cards Area with Floating Scatter/Orb Backdrop */}
+      {/* Centerpiece Cards Area with Floating Scatter/Orb/Fish/Ship/Shark Backdrop */}
       <main className="relative flex flex-1 flex-col items-center justify-center px-4 py-12 sm:px-6 sm:py-16">
         <FloatingBackground />
 
-        <div className="relative z-10 grid w-full max-w-[706px] min-w-0 grid-cols-1 place-items-center gap-7 sm:grid-cols-2 sm:gap-9">
-          {games.map((game, idx) => (
-            <GameCard
-              key={idx}
-              game={game}
-              isSwapping={isSwapping}
-              onPlay={(item) => setSelectedGame(item)}
+        {games.length > 0 ? (
+          <div className="relative z-10 grid w-full max-w-[706px] min-w-0 grid-cols-1 place-items-center gap-7 sm:grid-cols-2 sm:gap-9">
+            {games.map((game, idx) => (
+              <GameCard
+                key={idx}
+                game={game}
+                isSwapping={isSwapping}
+                onPlay={(item) => setSelectedGame(item)}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="relative z-10 w-full max-w-[460px] rounded-[20px] border border-[#3472cc]/70 bg-gradient-to-b from-[#142e5c]/88 via-[#0f234a]/88 to-[#0b1b3b]/92 px-6 py-8 text-center shadow-[inset_0_1px_0_rgba(186,230,253,0.32),0_20px_50px_rgba(2,10,30,0.48),0_0_34px_rgba(37,99,235,0.22)] backdrop-blur-md sm:px-8 sm:py-9">
+            <span
+              aria-hidden="true"
+              className="panel-top-glow pointer-events-none absolute -top-px left-10 right-10 h-[2px] rounded-full"
             />
-          ))}
-        </div>
+
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#ffe88a]/45 bg-gradient-to-b from-[#1e407a]/90 to-[#0d2044]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_0_24px_rgba(251,191,36,0.24)]">
+              <Search className="h-6 w-6 text-[#ffd24d] drop-shadow-[0_0_8px_rgba(251,191,36,0.65)]" />
+            </div>
+
+            <h1 className="text-[19px] font-extrabold tracking-[-0.01em] text-white sm:text-[21px]">
+              Cek Rekomendasi <span className="text-[#ffd24d]">Game RTP</span>
+            </h1>
+
+            <p className="mx-auto mt-2.5 max-w-[340px] text-[13.5px] leading-relaxed text-sky-100/80 sm:text-[14px]">
+              Masukkan <strong className="font-bold text-white">Username / ID</strong> kamu di atas lalu tekan{' '}
+              <strong className="font-bold text-[#ffd24d]">Cari ID</strong> untuk menampilkan 2 game pilihan.
+            </p>
+
+            <button
+              type="button"
+              onClick={() => {
+                inputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                inputRef.current?.focus();
+              }}
+              className="group relative mt-6 inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-xl border border-[#fef08a]/75 bg-gradient-to-b from-[#ffe47a] via-[#f9be2b] to-[#d98e06] px-6 py-2.5 text-[13px] font-extrabold text-[#140d01] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_0_24px_rgba(251,191,36,0.36)] transition-all hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_0_32px_rgba(251,191,36,0.52)] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+            >
+              <span
+                aria-hidden="true"
+                className="animate-btn-sheen pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent"
+              />
+              <Search className="h-4 w-4 stroke-[2.5]" />
+              <span>Masukkan ID Sekarang</span>
+            </button>
+          </div>
+        )}
       </main>
 
       {/* Footer */}
@@ -423,7 +413,7 @@ export default function App() {
       {/* Interactive Modals */}
       <PlayGameModal
         game={selectedGame}
-        activeId={activeId}
+        activeId={activeId ?? ''}
         updatedAt={updatedAt}
         onClose={() => setSelectedGame(null)}
       />
