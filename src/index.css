@@ -396,6 +396,86 @@
   will-change: transform, opacity;
 }
 
+/* Extra sea creature motion: jellyfish pulse-float, seahorse bob, crab scuttle, starfish sway */
+@keyframes jellyPulseFloat {
+  0% {
+    transform: translate3d(0, 92vh, 0) scale(0.95, 1.04);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--creature-opacity, 0.85);
+  }
+  25% {
+    transform: translate3d(var(--drift-x, 18px), 62vh, 0) scale(1.06, 0.92);
+  }
+  50% {
+    transform: translate3d(calc(var(--drift-x, 18px) * -0.5), 34vh, 0) scale(0.95, 1.06);
+  }
+  75% {
+    transform: translate3d(var(--drift-x, 18px), 8vh, 0) scale(1.05, 0.93);
+  }
+  92% {
+    opacity: var(--creature-opacity, 0.85);
+  }
+  100% {
+    transform: translate3d(0, -18vh, 0) scale(0.96, 1.03);
+    opacity: 0;
+  }
+}
+
+@keyframes seahorseBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(6deg);
+  }
+}
+
+@keyframes crabScuttle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  25% {
+    transform: translate3d(var(--scuttle-x, 60px), -3px, 0) rotate(2deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--scuttle-x, 60px) * 1.4), 0, 0) rotate(-2deg);
+  }
+  75% {
+    transform: translate3d(calc(var(--scuttle-x, 60px) * 0.5), -3px, 0) rotate(2deg);
+  }
+}
+
+@keyframes starSway {
+  0%, 100% {
+    transform: rotate(-8deg) scale(1);
+  }
+  50% {
+    transform: rotate(8deg) scale(1.08);
+  }
+}
+
+.animate-jelly-float {
+  animation: jellyPulseFloat var(--creature-dur, 20s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-seahorse-bob {
+  animation: seahorseBob var(--creature-dur, 4.5s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-crab-scuttle {
+  animation: crabScuttle var(--creature-dur, 9s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-star-sway {
+  animation: starSway var(--creature-dur, 6s) ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-drift-tile,
   .animate-drift-orb,
@@ -413,7 +493,11 @@
   .animate-bubble-rise,
   .animate-ship-rock,
   .animate-sail-right,
-  .animate-sail-left {
+  .animate-sail-left,
+  .animate-jelly-float,
+  .animate-seahorse-bob,
+  .animate-crab-scuttle,
+  .animate-star-sway {
     animation: none !important;
   }
 }

@@ -1,4 +1,7 @@
 import type { CSSProperties } from 'react';
+import { SeaCreaturesLayer } from './SeaCreatures';
+import { AmazonCreaturesLayer } from './AmazonCreatures';
+import { ScubaDiversLayer } from './ScubaDivers';
 
 interface TileItem {
   left: string;
@@ -32,7 +35,7 @@ interface PillItem {
   opacity: number;
 }
 
-type FishVariant = 'gold' | 'cyan' | 'koi' | 'emerald' | 'violet';
+type FishVariant = 'gold' | 'cyan' | 'koi' | 'emerald' | 'violet' | 'ruby' | 'coral';
 
 interface FishItem {
   top: string;
@@ -100,34 +103,69 @@ const SCATTER_PILLS: PillItem[] = [
   { top: '88%', rotate: -6, driftY: '-26px', duration: '27s', delay: '-2s', opacity: 0.3 },
 ];
 
-// Lively school of 26 colorful glowing ornamental koi & tropical fish swimming both ways
+// Massive lively school of 56 BIG & MEGA-JUMBO glowing ornamental koi & tropical fish swimming both ways
 const FISH_SCHOOL: FishItem[] = [
-  { top: '4%', dir: 'right', variant: 'gold', scale: 0.92, duration: '16s', delay: '-2s', bob: '-14px', tailDur: '0.48s', opacity: 0.85 },
-  { top: '8%', dir: 'left', variant: 'cyan', scale: 0.76, duration: '19s', delay: '-11s', bob: '16px', tailDur: '0.52s', opacity: 0.78 },
-  { top: '11%', dir: 'right', variant: 'koi', scale: 1.08, duration: '21s', delay: '-6s', bob: '-18px', tailDur: '0.62s', opacity: 0.82 },
-  { top: '15%', dir: 'left', variant: 'violet', scale: 0.68, duration: '14.5s', delay: '-9s', bob: '12px', tailDur: '0.44s', opacity: 0.72 },
-  { top: '19%', dir: 'right', variant: 'emerald', scale: 0.86, duration: '17.5s', delay: '-14s', bob: '-16px', tailDur: '0.55s', opacity: 0.8 },
-  { top: '23%', dir: 'left', variant: 'gold', scale: 1.15, duration: '22s', delay: '-4s', bob: '20px', tailDur: '0.65s', opacity: 0.88 },
-  { top: '27%', dir: 'right', variant: 'cyan', scale: 0.64, duration: '13.5s', delay: '-8s', bob: '-12px', tailDur: '0.4s', opacity: 0.75 },
-  { top: '31%', dir: 'left', variant: 'koi', scale: 0.95, duration: '18.5s', delay: '-15s', bob: '15px', tailDur: '0.54s', opacity: 0.82 },
-  { top: '35%', dir: 'right', variant: 'gold', scale: 0.78, duration: '15.5s', delay: '-1s', bob: '-14px', tailDur: '0.46s', opacity: 0.84 },
-  { top: '39%', dir: 'left', variant: 'emerald', scale: 0.88, duration: '20s', delay: '-12s', bob: '18px', tailDur: '0.58s', opacity: 0.76 },
-  { top: '43%', dir: 'right', variant: 'violet', scale: 0.74, duration: '16.5s', delay: '-7s', bob: '-15px', tailDur: '0.49s', opacity: 0.72 },
-  { top: '47%', dir: 'left', variant: 'cyan', scale: 1.05, duration: '19.5s', delay: '-16s', bob: '14px', tailDur: '0.56s', opacity: 0.82 },
-  { top: '51%', dir: 'right', variant: 'koi', scale: 0.82, duration: '15s', delay: '-10s', bob: '-18px', tailDur: '0.45s', opacity: 0.86 },
-  { top: '55%', dir: 'left', variant: 'gold', scale: 0.7, duration: '14s', delay: '-3s', bob: '12px', tailDur: '0.42s', opacity: 0.84 },
-  { top: '59%', dir: 'right', variant: 'cyan', scale: 1.12, duration: '23s', delay: '-17s', bob: '-20px', tailDur: '0.64s', opacity: 0.78 },
-  { top: '63%', dir: 'left', variant: 'violet', scale: 0.9, duration: '17s', delay: '-5s', bob: '16px', tailDur: '0.52s', opacity: 0.74 },
-  { top: '67%', dir: 'right', variant: 'emerald', scale: 0.72, duration: '13.8s', delay: '-11.5s', bob: '-13px', tailDur: '0.43s', opacity: 0.78 },
-  { top: '71%', dir: 'left', variant: 'koi', scale: 1.18, duration: '24s', delay: '-8.5s', bob: '20px', tailDur: '0.68s', opacity: 0.88 },
-  { top: '75%', dir: 'right', variant: 'gold', scale: 0.96, duration: '17.2s', delay: '-13s', bob: '-16px', tailDur: '0.5s', opacity: 0.86 },
-  { top: '79%', dir: 'left', variant: 'cyan', scale: 0.74, duration: '15.2s', delay: '-2.5s', bob: '14px', tailDur: '0.44s', opacity: 0.8 },
-  { top: '83%', dir: 'right', variant: 'violet', scale: 0.84, duration: '18.8s', delay: '-14.5s', bob: '-14px', tailDur: '0.54s', opacity: 0.75 },
-  { top: '87%', dir: 'left', variant: 'emerald', scale: 1.02, duration: '21.5s', delay: '-6.5s', bob: '16px', tailDur: '0.6s', opacity: 0.82 },
-  { top: '90%', dir: 'right', variant: 'gold', scale: 0.88, duration: '16.2s', delay: '-10.5s', bob: '-12px', tailDur: '0.48s', opacity: 0.88 },
-  { top: '17%', dir: 'right', variant: 'koi', scale: 0.62, duration: '13s', delay: '-4.2s', bob: '-10px', tailDur: '0.38s', opacity: 0.7 },
-  { top: '53%', dir: 'left', variant: 'gold', scale: 0.65, duration: '13.4s', delay: '-12.8s', bob: '11px', tailDur: '0.4s', opacity: 0.78 },
-  { top: '77%', dir: 'right', variant: 'cyan', scale: 0.68, duration: '14.2s', delay: '-6.2s', bob: '-12px', tailDur: '0.42s', opacity: 0.82 },
+  // Mega-jumbo hero fish (extra huge!)
+  { top: '6%', dir: 'right', variant: 'gold', scale: 2.75, duration: '24s', delay: '-3s', bob: '-22px', tailDur: '0.68s', opacity: 0.92 },
+  { top: '16%', dir: 'left', variant: 'koi', scale: 2.85, duration: '28s', delay: '-14s', bob: '24px', tailDur: '0.72s', opacity: 0.92 },
+  { top: '29%', dir: 'right', variant: 'ruby', scale: 2.6, duration: '25s', delay: '-8s', bob: '-20px', tailDur: '0.66s', opacity: 0.9 },
+  { top: '42%', dir: 'left', variant: 'cyan', scale: 2.8, duration: '27s', delay: '-19s', bob: '26px', tailDur: '0.74s', opacity: 0.9 },
+  { top: '54%', dir: 'right', variant: 'coral', scale: 2.55, duration: '22s', delay: '-5s', bob: '-18px', tailDur: '0.62s', opacity: 0.9 },
+  { top: '66%', dir: 'left', variant: 'gold', scale: 2.85, duration: '29s', delay: '-12s', bob: '22px', tailDur: '0.76s', opacity: 0.92 },
+  { top: '76%', dir: 'right', variant: 'emerald', scale: 2.6, duration: '24.5s', delay: '-17s', bob: '-20px', tailDur: '0.64s', opacity: 0.9 },
+  { top: '86%', dir: 'left', variant: 'violet', scale: 2.7, duration: '26s', delay: '-2s', bob: '20px', tailDur: '0.7s', opacity: 0.88 },
+  { top: '22%', dir: 'right', variant: 'koi', scale: 2.45, duration: '21.5s', delay: '-11s', bob: '-18px', tailDur: '0.6s', opacity: 0.9 },
+  { top: '36%', dir: 'left', variant: 'ruby', scale: 2.75, duration: '26.5s', delay: '-6s', bob: '22px', tailDur: '0.72s', opacity: 0.92 },
+  { top: '48%', dir: 'right', variant: 'gold', scale: 2.5, duration: '23s', delay: '-20s', bob: '-22px', tailDur: '0.62s', opacity: 0.9 },
+  { top: '61%', dir: 'left', variant: 'coral', scale: 2.65, duration: '25.5s', delay: '-9s', bob: '20px', tailDur: '0.68s', opacity: 0.92 },
+  { top: '71%', dir: 'right', variant: 'cyan', scale: 2.75, duration: '27.5s', delay: '-15s', bob: '-24px', tailDur: '0.74s', opacity: 0.9 },
+  { top: '81%', dir: 'left', variant: 'koi', scale: 2.55, duration: '24s', delay: '-22s', bob: '18px', tailDur: '0.66s', opacity: 0.9 },
+  { top: '12%', dir: 'left', variant: 'emerald', scale: 2.4, duration: '22.5s', delay: '-7s', bob: '18px', tailDur: '0.6s', opacity: 0.88 },
+  { top: '90%', dir: 'right', variant: 'ruby', scale: 2.48, duration: '23.5s', delay: '-13s', bob: '-16px', tailDur: '0.64s', opacity: 0.9 },
+  { top: '3%', dir: 'left', variant: 'coral', scale: 2.35, duration: '21s', delay: '-16s', bob: '16px', tailDur: '0.58s', opacity: 0.88 },
+  { top: '58%', dir: 'right', variant: 'violet', scale: 2.4, duration: '22.8s', delay: '-4s', bob: '-20px', tailDur: '0.62s', opacity: 0.86 },
+
+  // Big chunky swimmers
+  { top: '5%', dir: 'right', variant: 'cyan', scale: 2.1, duration: '18.5s', delay: '-9s', bob: '-16px', tailDur: '0.54s', opacity: 0.88 },
+  { top: '10%', dir: 'left', variant: 'gold', scale: 2.2, duration: '20s', delay: '-2s', bob: '18px', tailDur: '0.58s', opacity: 0.9 },
+  { top: '14%', dir: 'right', variant: 'violet', scale: 2.0, duration: '17.5s', delay: '-12s', bob: '-14px', tailDur: '0.52s', opacity: 0.85 },
+  { top: '19%', dir: 'left', variant: 'emerald', scale: 2.28, duration: '21s', delay: '-6s', bob: '18px', tailDur: '0.6s', opacity: 0.88 },
+  { top: '24%', dir: 'right', variant: 'gold', scale: 2.08, duration: '18s', delay: '-15s', bob: '-16px', tailDur: '0.54s', opacity: 0.9 },
+  { top: '28%', dir: 'left', variant: 'coral', scale: 2.24, duration: '20.5s', delay: '-4s', bob: '16px', tailDur: '0.56s', opacity: 0.88 },
+  { top: '33%', dir: 'right', variant: 'koi', scale: 2.15, duration: '19s', delay: '-10s', bob: '-18px', tailDur: '0.55s', opacity: 0.88 },
+  { top: '38%', dir: 'left', variant: 'cyan', scale: 2.02, duration: '17.2s', delay: '-18s', bob: '15px', tailDur: '0.5s', opacity: 0.86 },
+  { top: '44%', dir: 'right', variant: 'emerald', scale: 2.22, duration: '19.8s', delay: '-7.5s', bob: '-16px', tailDur: '0.56s', opacity: 0.88 },
+  { top: '49%', dir: 'left', variant: 'ruby', scale: 2.3, duration: '21.8s', delay: '-13.5s', bob: '18px', tailDur: '0.58s', opacity: 0.9 },
+  { top: '53%', dir: 'right', variant: 'gold', scale: 1.98, duration: '16.5s', delay: '-1.5s', bob: '-14px', tailDur: '0.5s', opacity: 0.88 },
+  { top: '57%', dir: 'left', variant: 'koi', scale: 2.18, duration: '19.5s', delay: '-11.2s', bob: '16px', tailDur: '0.56s', opacity: 0.9 },
+  { top: '63%', dir: 'right', variant: 'ruby', scale: 2.1, duration: '18.2s', delay: '-6.5s', bob: '-15px', tailDur: '0.52s', opacity: 0.88 },
+  { top: '68%', dir: 'left', variant: 'violet', scale: 1.95, duration: '16.8s', delay: '-14.8s', bob: '14px', tailDur: '0.48s', opacity: 0.84 },
+  { top: '73%', dir: 'right', variant: 'coral', scale: 2.26, duration: '20.8s', delay: '-3.2s', bob: '-18px', tailDur: '0.58s', opacity: 0.9 },
+  { top: '78%', dir: 'left', variant: 'emerald', scale: 2.12, duration: '18.6s', delay: '-16.2s', bob: '16px', tailDur: '0.54s', opacity: 0.86 },
+  { top: '83%', dir: 'right', variant: 'gold', scale: 2.22, duration: '20.2s', delay: '-8.4s', bob: '-16px', tailDur: '0.56s', opacity: 0.92 },
+  { top: '88%', dir: 'left', variant: 'cyan', scale: 2.06, duration: '17.8s', delay: '-19.5s', bob: '14px', tailDur: '0.52s', opacity: 0.88 },
+  { top: '92%', dir: 'right', variant: 'koi', scale: 2.16, duration: '19.2s', delay: '-5.8s', bob: '-14px', tailDur: '0.55s', opacity: 0.88 },
+  { top: '31%', dir: 'right', variant: 'coral', scale: 1.92, duration: '16.4s', delay: '-12.2s', bob: '-13px', tailDur: '0.49s', opacity: 0.86 },
+  { top: '60%', dir: 'left', variant: 'gold', scale: 2.05, duration: '17.9s', delay: '-2.8s', bob: '15px', tailDur: '0.52s', opacity: 0.88 },
+  { top: '17%', dir: 'right', variant: 'ruby', scale: 1.9, duration: '15.8s', delay: '-17.5s', bob: '-14px', tailDur: '0.48s', opacity: 0.86 },
+
+  // Large background layer fish (no tiny fish left!)
+  { top: '8%', dir: 'left', variant: 'cyan', scale: 1.72, duration: '15.5s', delay: '-11s', bob: '14px', tailDur: '0.46s', opacity: 0.84 },
+  { top: '15%', dir: 'left', variant: 'violet', scale: 1.65, duration: '15s', delay: '-5s', bob: '12px', tailDur: '0.44s', opacity: 0.82 },
+  { top: '21%', dir: 'right', variant: 'emerald', scale: 1.82, duration: '16.5s', delay: '-14s', bob: '-14px', tailDur: '0.48s', opacity: 0.85 },
+  { top: '26%', dir: 'right', variant: 'cyan', scale: 1.68, duration: '14.5s', delay: '-8s', bob: '-12px', tailDur: '0.42s', opacity: 0.82 },
+  { top: '34%', dir: 'right', variant: 'gold', scale: 1.88, duration: '16.2s', delay: '-1s', bob: '-14px', tailDur: '0.46s', opacity: 0.88 },
+  { top: '40%', dir: 'left', variant: 'emerald', scale: 1.76, duration: '16.8s', delay: '-12s', bob: '15px', tailDur: '0.48s', opacity: 0.84 },
+  { top: '46%', dir: 'right', variant: 'violet', scale: 1.7, duration: '15.8s', delay: '-7s', bob: '-13px', tailDur: '0.45s', opacity: 0.82 },
+  { top: '51%', dir: 'left', variant: 'coral', scale: 1.85, duration: '17.2s', delay: '-16s', bob: '14px', tailDur: '0.5s', opacity: 0.86 },
+  { top: '55%', dir: 'right', variant: 'koi', scale: 1.74, duration: '15.2s', delay: '-10s', bob: '-15px', tailDur: '0.44s', opacity: 0.88 },
+  { top: '64%', dir: 'left', variant: 'gold', scale: 1.66, duration: '14.8s', delay: '-3s', bob: '12px', tailDur: '0.42s', opacity: 0.86 },
+  { top: '70%', dir: 'right', variant: 'ruby', scale: 1.84, duration: '17s', delay: '-17s', bob: '-15px', tailDur: '0.49s', opacity: 0.85 },
+  { top: '75%', dir: 'left', variant: 'violet', scale: 1.72, duration: '15.6s', delay: '-5.5s', bob: '13px', tailDur: '0.45s', opacity: 0.82 },
+  { top: '80%', dir: 'right', variant: 'emerald', scale: 1.65, duration: '14.6s', delay: '-11.5s', bob: '-12px', tailDur: '0.43s', opacity: 0.84 },
+  { top: '84%', dir: 'left', variant: 'koi', scale: 1.82, duration: '16.4s', delay: '-8.5s', bob: '14px', tailDur: '0.48s', opacity: 0.88 },
+  { top: '89%', dir: 'right', variant: 'gold', scale: 1.7, duration: '15.4s', delay: '-13s', bob: '-12px', tailDur: '0.44s', opacity: 0.88 },
+  { top: '41%', dir: 'right', variant: 'cyan', scale: 1.78, duration: '16s', delay: '-4.2s', bob: '-13px', tailDur: '0.46s', opacity: 0.85 },
 ];
 
 const BUBBLES: BubbleItem[] = [
@@ -184,6 +222,20 @@ const FISH_PALETTES: Record<
     stripe: '#4c1d95',
     glow: 'drop-shadow(0 0 10px rgba(168,85,247,0.54))',
   },
+  ruby: {
+    bodyStart: '#fecaca',
+    bodyEnd: '#dc2626',
+    fin: '#f87171',
+    stripe: '#7f1d1d',
+    glow: 'drop-shadow(0 0 11px rgba(239,68,68,0.58))',
+  },
+  coral: {
+    bodyStart: '#fbcfe8',
+    bodyEnd: '#ec4899',
+    fin: '#f472b6',
+    stripe: '#9d174d',
+    glow: 'drop-shadow(0 0 11px rgba(236,72,153,0.55))',
+  },
 };
 
 function SwimmingFishSvg({
@@ -221,7 +273,7 @@ function SwimmingFishSvg({
       {/* Animated wagging tail */}
       <g
         className="animate-fish-tail"
-        style={{ '--tail-dur': tailDur } as CSSProperties}
+        style={{ '--tail-dur': tailDur, transformBox: 'view-box', transformOrigin: '16px 18px' } as CSSProperties}
       >
         <path
           d="M17 18 L3 7 C6 14 6 22 3 29 Z"
@@ -633,17 +685,28 @@ export function FloatingBackground() {
               fish.dir === 'right' ? 'animate-swim-right' : 'animate-swim-left'
             }`}
           >
-            <div style={{ transform: `scale(${fish.scale})` }}>
-              <SwimmingFishSvg
-                variant={fish.variant}
-                tailDur={fish.tailDur}
-                gradId={`fish-grad-${index}`}
-                flipped={fish.dir === 'left'}
-              />
+            <div className="origin-center scale-[0.82] sm:scale-100">
+              <div style={{ transform: `scale(${fish.scale})` }}>
+                <SwimmingFishSvg
+                  variant={fish.variant}
+                  tailDur={fish.tailDur}
+                  gradId={`fish-grad-${index}`}
+                  flipped={fish.dir === 'left'}
+                />
+              </div>
             </div>
           </div>
         );
       })}
+
+      {/* Diverse ocean wildlife: whales, dolphins, turtles, manta rays, swordfish, angelfish, pufferfish, jellyfish, octopuses, seahorses, crabs & starfish */}
+      <SeaCreaturesLayer />
+
+      {/* Amazon river & rainforest wildlife: Arapaima, Piranha, Anaconda, Caiman, Pink River Dolphin, Electric Eel, Macaw, Toucan & Poison Dart Frogs */}
+      <AmazonCreaturesLayer />
+
+      {/* 3 Scuba divers with flashlight beams & kicking flippers */}
+      <ScubaDiversLayer />
 
       {/* Occasional passing golden treasure ships */}
       <div
@@ -684,20 +747,20 @@ export function FloatingBackground() {
         </div>
       </div>
 
-      {/* Occasional patrolling glowing sharks */}
+      {/* Patrolling glowing sharks (4 sharks, including extra big ones!) */}
       <div
         style={
           {
             top: '64%',
             left: 0,
-            '--sail-dur': '28s',
-            '--vessel-opacity': '0.88',
+            '--sail-dur': '26s',
+            '--vessel-opacity': '0.9',
             animationDelay: '-3s',
           } as CSSProperties
         }
         className="animate-sail-left absolute select-none"
       >
-        <div className="origin-left scale-75 sm:scale-100">
+        <div className="origin-left scale-[0.85] sm:scale-[1.28]">
           <SharkSvg gradId="shark-grad-1" tailDur="0.52s" flipped={true} />
         </div>
       </div>
@@ -705,17 +768,51 @@ export function FloatingBackground() {
       <div
         style={
           {
-            top: '28%',
+            top: '26%',
             left: 0,
-            '--sail-dur': '38s',
-            '--vessel-opacity': '0.72',
+            '--sail-dur': '34s',
+            '--vessel-opacity': '0.78',
             animationDelay: '-20s',
           } as CSSProperties
         }
         className="animate-sail-right absolute select-none"
       >
-        <div className="origin-left scale-[0.62] sm:scale-[0.82]">
+        <div className="origin-left scale-[0.72] sm:scale-[1.08]">
           <SharkSvg gradId="shark-grad-2" tailDur="0.58s" flipped={false} />
+        </div>
+      </div>
+
+      <div
+        style={
+          {
+            top: '80%',
+            left: 0,
+            '--sail-dur': '30s',
+            '--vessel-opacity': '0.84',
+            animationDelay: '-14s',
+          } as CSSProperties
+        }
+        className="animate-sail-right absolute select-none"
+      >
+        <div className="origin-left scale-[0.78] sm:scale-[1.18]">
+          <SharkSvg gradId="shark-grad-3" tailDur="0.54s" flipped={false} />
+        </div>
+      </div>
+
+      <div
+        style={
+          {
+            top: '12%',
+            left: 0,
+            '--sail-dur': '38s',
+            '--vessel-opacity': '0.72',
+            animationDelay: '-27s',
+          } as CSSProperties
+        }
+        className="animate-sail-left absolute select-none"
+      >
+        <div className="origin-left scale-[0.68] sm:scale-[1.02]">
+          <SharkSvg gradId="shark-grad-4" tailDur="0.6s" flipped={true} />
         </div>
       </div>
     </div>

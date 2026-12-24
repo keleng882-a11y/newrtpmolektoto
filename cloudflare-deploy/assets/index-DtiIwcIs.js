@@ -27,7 +27,7 @@ var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).expor
 		if (link.ep) return;
 		link.ep = true;
 		const fetchOpts = getFetchOpts(link);
-		fetch(link.href, fetchOpts);
+		fetch(link.href, fetchOpts).catch(() => {});
 	}
 })();
 // node_modules/scheduler/cjs/scheduler.production.js
@@ -83,18 +83,7 @@ var require_scheduler_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return localDate.now() - initialTime;
 		};
 	}
-	var taskQueue = [];
-	var timerQueue = [];
-	var taskIdCounter = 1;
-	var currentTask = null;
-	var currentPriorityLevel = 3;
-	var isPerformingWork = !1;
-	var isHostCallbackScheduled = !1;
-	var isHostTimeoutScheduled = !1;
-	var needsPaint = !1;
-	var localSetTimeout = "function" === typeof setTimeout ? setTimeout : null;
-	var localClearTimeout = "function" === typeof clearTimeout ? clearTimeout : null;
-	var localSetImmediate = "undefined" !== typeof setImmediate ? setImmediate : null;
+	var taskQueue = [], timerQueue = [], taskIdCounter = 1, currentTask = null, currentPriorityLevel = 3, isPerformingWork = !1, isHostCallbackScheduled = !1, isHostTimeoutScheduled = !1, needsPaint = !1, localSetTimeout = "function" === typeof setTimeout ? setTimeout : null, localClearTimeout = "function" === typeof clearTimeout ? clearTimeout : null, localSetImmediate = "undefined" !== typeof setImmediate ? setImmediate : null;
 	function advanceTimers(currentTime) {
 		for (var timer = peek(timerQueue); null !== timer;) {
 			if (null === timer.callback) pop(timerQueue);
@@ -112,10 +101,7 @@ var require_scheduler_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 			null !== firstTimer && requestHostTimeout(handleTimeout, firstTimer.startTime - currentTime);
 		}
 	}
-	var isMessageLoopRunning = !1;
-	var taskTimeoutID = -1;
-	var frameInterval = 5;
-	var startTime = -1;
+	var isMessageLoopRunning = !1, taskTimeoutID = -1, frameInterval = 5, startTime = -1;
 	function shouldYieldToHost() {
 		return needsPaint ? !0 : exports.unstable_now() - startTime < frameInterval ? !1 : !0;
 	}
@@ -299,20 +285,7 @@ var require_scheduler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 * LICENSE file in the root directory of this source tree.
 */
 var require_react_production = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
-	var REACT_PORTAL_TYPE = Symbol.for("react.portal");
-	var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
-	var REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode");
-	var REACT_PROFILER_TYPE = Symbol.for("react.profiler");
-	var REACT_CONSUMER_TYPE = Symbol.for("react.consumer");
-	var REACT_CONTEXT_TYPE = Symbol.for("react.context");
-	var REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref");
-	var REACT_SUSPENSE_TYPE = Symbol.for("react.suspense");
-	var REACT_MEMO_TYPE = Symbol.for("react.memo");
-	var REACT_LAZY_TYPE = Symbol.for("react.lazy");
-	var REACT_ACTIVITY_TYPE = Symbol.for("react.activity");
-	var REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition");
-	var MAYBE_ITERATOR_SYMBOL = Symbol.iterator;
+	var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator;
 	function getIteratorFn(maybeIterable) {
 		if (null === maybeIterable || "object" !== typeof maybeIterable) return null;
 		maybeIterable = MAYBE_ITERATOR_SYMBOL && maybeIterable[MAYBE_ITERATOR_SYMBOL] || maybeIterable["@@iterator"];
@@ -325,9 +298,7 @@ var require_react_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 		enqueueForceUpdate: function() {},
 		enqueueReplaceState: function() {},
 		enqueueSetState: function() {}
-	};
-	var assign = Object.assign;
-	var emptyObject = {};
+	}, assign = Object.assign, emptyObject = {};
 	function Component(props, context, updater) {
 		this.props = props;
 		this.context = context;
@@ -361,8 +332,7 @@ var require_react_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 		A: null,
 		T: null,
 		S: null
-	};
-	var hasOwnProperty = Object.prototype.hasOwnProperty;
+	}, hasOwnProperty = Object.prototype.hasOwnProperty;
 	function ReactElement(type, key, props) {
 		var refProp = props.ref;
 		return {
@@ -715,10 +685,7 @@ var require_react_dom_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 		},
 		p: 0,
 		findDOMNode: null
-	};
-	var REACT_PORTAL_TYPE = Symbol.for("react.portal");
-	var REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable");
-	var REACT_OPTIMISTIC_KEY = Symbol.for("react.optimistic_key");
+	}, REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = Symbol.for("react.optimistic_key");
 	function createPortal$1(children, containerInfo, implementation) {
 		var key = 3 < arguments.length && void 0 !== arguments[3] ? arguments[3] : null;
 		return {
@@ -854,9 +821,7 @@ var require_react_dom = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 * LICENSE file in the root directory of this source tree.
 */
 var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var Scheduler = require_scheduler();
-	var React = require_react();
-	var ReactDOM = require_react_dom();
+	var Scheduler = require_scheduler(), React = require_react(), ReactDOM = require_react_dom();
 	function formatProdErrorMessage(code) {
 		var url = "https://react.dev/errors/" + code;
 		if (1 < arguments.length) {
@@ -1019,8 +984,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			default: throw Error(formatProdErrorMessage(559));
 		}
 	}
-	var searchTarget = null;
-	var searchBoundary = null;
+	var searchTarget = null, searchBoundary = null;
 	function isFiberPrecedingCheck(child, target, boundary) {
 		return child === boundary ? !0 : child === target ? (searchTarget = child, !0) : !1;
 	}
@@ -1047,26 +1011,9 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		}
 		return null;
 	}
-	var assign = Object.assign;
-	var REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element");
-	var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
-	var REACT_PORTAL_TYPE = Symbol.for("react.portal");
-	var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
-	var REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode");
-	var REACT_PROFILER_TYPE = Symbol.for("react.profiler");
-	var REACT_CONSUMER_TYPE = Symbol.for("react.consumer");
-	var REACT_CONTEXT_TYPE = Symbol.for("react.context");
-	var REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref");
-	var REACT_SUSPENSE_TYPE = Symbol.for("react.suspense");
-	var REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list");
-	var REACT_MEMO_TYPE = Symbol.for("react.memo");
-	var REACT_LAZY_TYPE = Symbol.for("react.lazy");
-	var REACT_ACTIVITY_TYPE = Symbol.for("react.activity");
-	var REACT_LEGACY_HIDDEN_TYPE = Symbol.for("react.legacy_hidden");
-	var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel");
-	var REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition");
-	var REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable");
-	var MAYBE_ITERATOR_SYMBOL = Symbol.iterator;
+	var assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy");
+	var REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_LEGACY_HIDDEN_TYPE = Symbol.for("react.legacy_hidden");
+	var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel"), REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition"), REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator;
 	function getIteratorFn(maybeIterable) {
 		if (null === maybeIterable || "object" !== typeof maybeIterable) return null;
 		maybeIterable = MAYBE_ITERATOR_SYMBOL && maybeIterable[MAYBE_ITERATOR_SYMBOL] || maybeIterable["@@iterator"];
@@ -1105,17 +1052,12 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		}
 		return null;
 	}
-	var isArrayImpl = Array.isArray;
-	var ReactSharedInternals = React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
-	var ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
-	var sharedNotPendingObject = {
+	var isArrayImpl = Array.isArray, ReactSharedInternals = React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, sharedNotPendingObject = {
 		pending: !1,
 		data: null,
 		method: null,
 		action: null
-	};
-	var valueStack = [];
-	var index = -1;
+	}, valueStack = [], index = -1;
 	function createCursor(defaultValue) {
 		return { current: defaultValue };
 	}
@@ -1127,10 +1069,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		valueStack[index] = cursor.current;
 		cursor.current = value;
 	}
-	var contextStackCursor = createCursor(null);
-	var contextFiberStackCursor = createCursor(null);
-	var rootInstanceStackCursor = createCursor(null);
-	var hostTransitionProviderCursor = createCursor(null);
+	var contextStackCursor = createCursor(null), contextFiberStackCursor = createCursor(null), rootInstanceStackCursor = createCursor(null), hostTransitionProviderCursor = createCursor(null);
 	function pushHostContainer(fiber, nextRootInstance) {
 		push(rootInstanceStackCursor, nextRootInstance);
 		push(contextFiberStackCursor, fiber);
@@ -1170,8 +1109,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		contextFiberStackCursor.current === fiber && (pop(contextStackCursor), pop(contextFiberStackCursor));
 		hostTransitionProviderCursor.current === fiber && (pop(hostTransitionProviderCursor), HostTransitionContext._currentValue = sharedNotPendingObject);
 	}
-	var prefix;
-	var suffix;
+	var prefix, suffix;
 	function describeBuiltInComponentFrame(name) {
 		if (void 0 === prefix) try {
 			throw Error();
@@ -1292,38 +1230,19 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			return "\nError generating stack: " + x.message + "\n" + x.stack;
 		}
 	}
-	var hasOwnProperty = Object.prototype.hasOwnProperty;
-	var scheduleCallback$3 = Scheduler.unstable_scheduleCallback;
-	var cancelCallback$1 = Scheduler.unstable_cancelCallback;
-	var shouldYield = Scheduler.unstable_shouldYield;
-	var requestPaint = Scheduler.unstable_requestPaint;
-	var now = Scheduler.unstable_now;
-	var getCurrentPriorityLevel = Scheduler.unstable_getCurrentPriorityLevel;
-	var ImmediatePriority = Scheduler.unstable_ImmediatePriority;
-	var UserBlockingPriority = Scheduler.unstable_UserBlockingPriority;
-	var NormalPriority$1 = Scheduler.unstable_NormalPriority;
-	var LowPriority = Scheduler.unstable_LowPriority;
-	var IdlePriority = Scheduler.unstable_IdlePriority;
-	var log$1 = Scheduler.log;
-	var unstable_setDisableYieldValue = Scheduler.unstable_setDisableYieldValue;
-	var rendererID = null;
-	var injectedHook = null;
+	var hasOwnProperty = Object.prototype.hasOwnProperty, scheduleCallback$3 = Scheduler.unstable_scheduleCallback, cancelCallback$1 = Scheduler.unstable_cancelCallback, shouldYield = Scheduler.unstable_shouldYield, requestPaint = Scheduler.unstable_requestPaint, now = Scheduler.unstable_now, getCurrentPriorityLevel = Scheduler.unstable_getCurrentPriorityLevel, ImmediatePriority = Scheduler.unstable_ImmediatePriority, UserBlockingPriority = Scheduler.unstable_UserBlockingPriority, NormalPriority$1 = Scheduler.unstable_NormalPriority, LowPriority = Scheduler.unstable_LowPriority, IdlePriority = Scheduler.unstable_IdlePriority, log$1 = Scheduler.log, unstable_setDisableYieldValue = Scheduler.unstable_setDisableYieldValue, rendererID = null, injectedHook = null;
 	function setIsStrictModeForDevtools(newIsStrictMode) {
 		"function" === typeof log$1 && unstable_setDisableYieldValue(newIsStrictMode);
 		if (injectedHook && "function" === typeof injectedHook.setStrictMode) try {
 			injectedHook.setStrictMode(rendererID, newIsStrictMode);
 		} catch (err) {}
 	}
-	var clz32 = Math.clz32 ? Math.clz32 : clz32Fallback;
-	var log = Math.log;
-	var LN2 = Math.LN2;
+	var clz32 = Math.clz32 ? Math.clz32 : clz32Fallback, log = Math.log, LN2 = Math.LN2;
 	function clz32Fallback(x) {
 		x >>>= 0;
 		return 0 === x ? 32 : 31 - (log(x) / LN2 | 0) | 0;
 	}
-	var nextTransitionUpdateLane = 256;
-	var nextTransitionDeferredLane = 262144;
-	var nextRetryLane = 4194304;
+	var nextTransitionUpdateLane = 256, nextTransitionDeferredLane = 262144, nextRetryLane = 4194304;
 	function getHighestPriorityLanes(lanes) {
 		var pendingSyncLanes = lanes & 42;
 		if (0 !== pendingSyncLanes) return pendingSyncLanes;
@@ -1535,16 +1454,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			ReactDOMSharedInternals.p = previousPriority;
 		}
 	}
-	var randomKey = Math.random().toString(36).slice(2);
-	var internalInstanceKey = "__reactFiber$" + randomKey;
-	var internalPropsKey = "__reactProps$" + randomKey;
-	var internalContainerInstanceKey = "__reactContainer$" + randomKey;
-	var internalEventHandlersKey = "__reactEvents$" + randomKey;
-	var internalEventHandlerListenersKey = "__reactListeners$" + randomKey;
-	var internalEventHandlesSetKey = "__reactHandles$" + randomKey;
-	var internalRootNodeResourcesKey = "__reactResources$" + randomKey;
-	var internalHoistableMarker = "__reactMarker$" + randomKey;
-	var internalLoadPendingKey = "__reactLoad$" + randomKey;
+	var randomKey = Math.random().toString(36).slice(2), internalInstanceKey = "__reactFiber$" + randomKey, internalPropsKey = "__reactProps$" + randomKey, internalContainerInstanceKey = "__reactContainer$" + randomKey, internalEventHandlersKey = "__reactEvents$" + randomKey, internalEventHandlerListenersKey = "__reactListeners$" + randomKey, internalEventHandlesSetKey = "__reactHandles$" + randomKey, internalRootNodeResourcesKey = "__reactResources$" + randomKey, internalHoistableMarker = "__reactMarker$" + randomKey, internalLoadPendingKey = "__reactLoad$" + randomKey;
 	function detachDeletedInstance(node) {
 		delete node[internalInstanceKey];
 		delete node[internalPropsKey];
@@ -1594,8 +1504,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	function clearPendingLoadOnNode(node) {
 		node[internalLoadPendingKey] = void 0;
 	}
-	var allNativeEvents = /* @__PURE__ */ new Set();
-	var registrationNameDependencies = {};
+	var allNativeEvents = /* @__PURE__ */ new Set(), registrationNameDependencies = {};
 	function registerTwoPhaseEvent(registrationName, dependencies) {
 		registerDirectEvent(registrationName, dependencies);
 		registerDirectEvent(registrationName + "Capture", dependencies);
@@ -1604,9 +1513,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		registrationNameDependencies[registrationName] = dependencies;
 		for (registrationName = 0; registrationName < dependencies.length; registrationName++) allNativeEvents.add(dependencies[registrationName]);
 	}
-	var VALID_ATTRIBUTE_NAME_REGEX = RegExp("^[:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD][:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$");
-	var illegalAttributeNameCache = {};
-	var validatedAttributeNameCache = {};
+	var VALID_ATTRIBUTE_NAME_REGEX = RegExp("^[:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD][:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$"), illegalAttributeNameCache = {}, validatedAttributeNameCache = {};
 	function isAttributeNameSafe(attributeName) {
 		if (hasOwnProperty.call(validatedAttributeNameCache, attributeName)) return !0;
 		if (hasOwnProperty.call(illegalAttributeNameCache, attributeName)) return !1;
@@ -1930,8 +1837,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		["writingMode", "writing-mode"],
 		["xmlnsXlink", "xmlns:xlink"],
 		["xHeight", "x-height"]
-	]);
-	var isJavaScriptProtocol = /^[\u0000-\u001F ]*j[\r\n\t]*a[\r\n\t]*v[\r\n\t]*a[\r\n\t]*s[\r\n\t]*c[\r\n\t]*r[\r\n\t]*i[\r\n\t]*p[\r\n\t]*t[\r\n\t]*:/i;
+	]), isJavaScriptProtocol = /^[\u0000-\u001F ]*j[\r\n\t]*a[\r\n\t]*v[\r\n\t]*a[\r\n\t]*s[\r\n\t]*c[\r\n\t]*r[\r\n\t]*i[\r\n\t]*p[\r\n\t]*t[\r\n\t]*:/i;
 	function sanitizeURL(url) {
 		return isJavaScriptProtocol.test("" + url) ? "javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')" : url;
 	}
@@ -1942,8 +1848,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		nativeEvent.correspondingUseElement && (nativeEvent = nativeEvent.correspondingUseElement);
 		return 3 === nativeEvent.nodeType ? nativeEvent.parentNode : nativeEvent;
 	}
-	var restoreTarget = null;
-	var restoreQueue = null;
+	var restoreTarget = null, restoreQueue = null;
 	function restoreStateOfTarget(target) {
 		var internalInstance = getInstanceFromNode(target);
 		if (internalInstance && (target = internalInstance.stateNode)) {
@@ -2012,8 +1917,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		if (stateNode && "function" !== typeof stateNode) throw Error(formatProdErrorMessage(231, registrationName, typeof stateNode));
 		return stateNode;
 	}
-	var canUseDOM = !("undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement);
-	var passiveBrowserEventsSupported = !1;
+	var canUseDOM = !("undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement), passiveBrowserEventsSupported = !1;
 	if (canUseDOM) try {
 		var options = {};
 		Object.defineProperty(options, "passive", { get: function() {
@@ -2024,9 +1928,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	} catch (e) {
 		passiveBrowserEventsSupported = !1;
 	}
-	var root = null;
-	var startText = null;
-	var fallbackText = null;
+	var root = null, startText = null, fallbackText = null;
 	function getData() {
 		if (fallbackText) return fallbackText;
 		var start, startValue = startText, startLength = startValue.length, end, endValue = "value" in root ? root.value : root.textContent, endLength = endValue.length;
@@ -2084,17 +1986,10 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		},
 		defaultPrevented: 0,
 		isTrusted: 0
-	};
-	var SyntheticEvent = createSyntheticEvent(EventInterface);
-	var UIEventInterface = assign({}, EventInterface, {
+	}, SyntheticEvent = createSyntheticEvent(EventInterface), UIEventInterface = assign({}, EventInterface, {
 		view: 0,
 		detail: 0
-	});
-	var SyntheticUIEvent = createSyntheticEvent(UIEventInterface);
-	var lastMovementX;
-	var lastMovementY;
-	var lastMouseEvent;
-	var MouseEventInterface = assign({}, UIEventInterface, {
+	}), SyntheticUIEvent = createSyntheticEvent(UIEventInterface), lastMovementX, lastMovementY, lastMouseEvent, MouseEventInterface = assign({}, UIEventInterface, {
 		screenX: 0,
 		screenY: 0,
 		clientX: 0,
@@ -2119,20 +2014,13 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		movementY: function(event) {
 			return "movementY" in event ? event.movementY : lastMovementY;
 		}
-	});
-	var SyntheticMouseEvent = createSyntheticEvent(MouseEventInterface);
-	var SyntheticDragEvent = createSyntheticEvent(assign({}, MouseEventInterface, { dataTransfer: 0 }));
-	var SyntheticFocusEvent = createSyntheticEvent(assign({}, UIEventInterface, { relatedTarget: 0 }));
-	var SyntheticAnimationEvent = createSyntheticEvent(assign({}, EventInterface, {
+	}), SyntheticMouseEvent = createSyntheticEvent(MouseEventInterface), SyntheticDragEvent = createSyntheticEvent(assign({}, MouseEventInterface, { dataTransfer: 0 })), SyntheticFocusEvent = createSyntheticEvent(assign({}, UIEventInterface, { relatedTarget: 0 })), SyntheticAnimationEvent = createSyntheticEvent(assign({}, EventInterface, {
 		animationName: 0,
 		elapsedTime: 0,
 		pseudoElement: 0
-	}));
-	var SyntheticClipboardEvent = createSyntheticEvent(assign({}, EventInterface, { clipboardData: function(event) {
+	})), SyntheticClipboardEvent = createSyntheticEvent(assign({}, EventInterface, { clipboardData: function(event) {
 		return "clipboardData" in event ? event.clipboardData : window.clipboardData;
-	} }));
-	var SyntheticCompositionEvent = createSyntheticEvent(assign({}, EventInterface, { data: 0 }));
-	var normalizeKey = {
+	} })), SyntheticCompositionEvent = createSyntheticEvent(assign({}, EventInterface, { data: 0 })), normalizeKey = {
 		Esc: "Escape",
 		Spacebar: " ",
 		Left: "ArrowLeft",
@@ -2145,8 +2033,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		Apps: "ContextMenu",
 		Scroll: "ScrollLock",
 		MozPrintableKey: "Unidentified"
-	};
-	var translateToKey = {
+	}, translateToKey = {
 		8: "Backspace",
 		9: "Tab",
 		12: "Clear",
@@ -2183,8 +2070,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		144: "NumLock",
 		145: "ScrollLock",
 		224: "Meta"
-	};
-	var modifierKeyToProp = {
+	}, modifierKeyToProp = {
 		Alt: "altKey",
 		Control: "ctrlKey",
 		Meta: "metaKey",
@@ -2223,8 +2109,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		which: function(event) {
 			return "keypress" === event.type ? getEventCharCode(event) : "keydown" === event.type || "keyup" === event.type ? event.keyCode : 0;
 		}
-	}));
-	var SyntheticPointerEvent = createSyntheticEvent(assign({}, MouseEventInterface, {
+	})), SyntheticPointerEvent = createSyntheticEvent(assign({}, MouseEventInterface, {
 		pointerId: 0,
 		width: 0,
 		height: 0,
@@ -2235,9 +2120,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		twist: 0,
 		pointerType: 0,
 		isPrimary: 0
-	}));
-	var SyntheticSubmitEvent = createSyntheticEvent(assign({}, EventInterface, { submitter: 0 }));
-	var SyntheticTouchEvent = createSyntheticEvent(assign({}, UIEventInterface, {
+	})), SyntheticSubmitEvent = createSyntheticEvent(assign({}, EventInterface, { submitter: 0 })), SyntheticTouchEvent = createSyntheticEvent(assign({}, UIEventInterface, {
 		touches: 0,
 		targetTouches: 0,
 		changedTouches: 0,
@@ -2246,13 +2129,11 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		ctrlKey: 0,
 		shiftKey: 0,
 		getModifierState: getEventModifierState
-	}));
-	var SyntheticTransitionEvent = createSyntheticEvent(assign({}, EventInterface, {
+	})), SyntheticTransitionEvent = createSyntheticEvent(assign({}, EventInterface, {
 		propertyName: 0,
 		elapsedTime: 0,
 		pseudoElement: 0
-	}));
-	var SyntheticWheelEvent = createSyntheticEvent(assign({}, MouseEventInterface, {
+	})), SyntheticWheelEvent = createSyntheticEvent(assign({}, MouseEventInterface, {
 		deltaX: function(event) {
 			return "deltaX" in event ? event.deltaX : "wheelDeltaX" in event ? -event.wheelDeltaX : 0;
 		},
@@ -2261,25 +2142,18 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		},
 		deltaZ: 0,
 		deltaMode: 0
-	}));
-	var SyntheticToggleEvent = createSyntheticEvent(assign({}, EventInterface, {
+	})), SyntheticToggleEvent = createSyntheticEvent(assign({}, EventInterface, {
 		newState: 0,
 		oldState: 0,
 		source: 0
-	}));
-	var END_KEYCODES = [
+	})), END_KEYCODES = [
 		9,
 		13,
 		27,
 		32
-	];
-	var canUseCompositionEvent = canUseDOM && "CompositionEvent" in window;
-	var documentMode = null;
+	], canUseCompositionEvent = canUseDOM && "CompositionEvent" in window, documentMode = null;
 	canUseDOM && "documentMode" in document && (documentMode = document.documentMode);
-	var canUseTextInputEvent = canUseDOM && "TextEvent" in window && !documentMode;
-	var useFallbackCompositionData = canUseDOM && (!canUseCompositionEvent || documentMode && 8 < documentMode && 11 >= documentMode);
-	var SPACEBAR_CHAR = String.fromCharCode(32);
-	var hasSpaceKeypress = !1;
+	var canUseTextInputEvent = canUseDOM && "TextEvent" in window && !documentMode, useFallbackCompositionData = canUseDOM && (!canUseCompositionEvent || documentMode && 8 < documentMode && 11 >= documentMode), SPACEBAR_CHAR = String.fromCharCode(32), hasSpaceKeypress = !1;
 	function isFallbackCompositionEnd(domEventName, nativeEvent) {
 		switch (domEventName) {
 			case "keyup": return -1 !== END_KEYCODES.indexOf(nativeEvent.keyCode);
@@ -2349,8 +2223,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			listeners: inst
 		}));
 	}
-	var activeElement$1 = null;
-	var activeElementInst$1 = null;
+	var activeElement$1 = null, activeElementInst$1 = null;
 	function runEventInBatch(dispatchQueue) {
 		processDispatchQueue(dispatchQueue, 0);
 	}
@@ -2470,11 +2343,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		var nodeName = elem && elem.nodeName && elem.nodeName.toLowerCase();
 		return nodeName && ("input" === nodeName && ("text" === elem.type || "search" === elem.type || "tel" === elem.type || "url" === elem.type || "password" === elem.type) || "textarea" === nodeName || "true" === elem.contentEditable);
 	}
-	var skipSelectionChangeEvent = canUseDOM && "documentMode" in document && 11 >= document.documentMode;
-	var activeElement = null;
-	var activeElementInst = null;
-	var lastSelection = null;
-	var mouseDown = !1;
+	var skipSelectionChangeEvent = canUseDOM && "documentMode" in document && 11 >= document.documentMode, activeElement = null, activeElementInst = null, lastSelection = null, mouseDown = !1;
 	function constructSelectEvent(dispatchQueue, nativeEvent, nativeEventTarget) {
 		var doc = nativeEventTarget.window === nativeEventTarget ? nativeEventTarget.document : 9 === nativeEventTarget.nodeType ? nativeEventTarget : nativeEventTarget.ownerDocument;
 		mouseDown || null == activeElement || activeElement !== getActiveElement(doc) || (doc = activeElement, "selectionStart" in doc && hasSelectionCapabilities(doc) ? doc = {
@@ -2505,9 +2374,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		transitionstart: makePrefixMap("Transition", "TransitionStart"),
 		transitioncancel: makePrefixMap("Transition", "TransitionCancel"),
 		transitionend: makePrefixMap("Transition", "TransitionEnd")
-	};
-	var prefixedEventNames = {};
-	var style = {};
+	}, prefixedEventNames = {}, style = {};
 	canUseDOM && (style = document.createElement("div").style, "AnimationEvent" in window || (delete vendorPrefixes.animationend.animation, delete vendorPrefixes.animationiteration.animation, delete vendorPrefixes.animationstart.animation), "TransitionEvent" in window || delete vendorPrefixes.transitionend.transition);
 	function getVendorPrefixedEventName(eventName) {
 		if (prefixedEventNames[eventName]) return prefixedEventNames[eventName];
@@ -2516,15 +2383,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		for (styleProp in prefixMap) if (prefixMap.hasOwnProperty(styleProp) && styleProp in style) return prefixedEventNames[eventName] = prefixMap[styleProp];
 		return eventName;
 	}
-	var ANIMATION_END = getVendorPrefixedEventName("animationend");
-	var ANIMATION_ITERATION = getVendorPrefixedEventName("animationiteration");
-	var ANIMATION_START = getVendorPrefixedEventName("animationstart");
-	var TRANSITION_RUN = getVendorPrefixedEventName("transitionrun");
-	var TRANSITION_START = getVendorPrefixedEventName("transitionstart");
-	var TRANSITION_CANCEL = getVendorPrefixedEventName("transitioncancel");
-	var TRANSITION_END = getVendorPrefixedEventName("transitionend");
-	var topLevelEventsToReactNames = /* @__PURE__ */ new Map();
-	var simpleEventPluginEvents = "abort auxClick beforeToggle cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error fullscreenChange fullscreenError gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(" ");
+	var ANIMATION_END = getVendorPrefixedEventName("animationend"), ANIMATION_ITERATION = getVendorPrefixedEventName("animationiteration"), ANIMATION_START = getVendorPrefixedEventName("animationstart"), TRANSITION_RUN = getVendorPrefixedEventName("transitionrun"), TRANSITION_START = getVendorPrefixedEventName("transitionstart"), TRANSITION_CANCEL = getVendorPrefixedEventName("transitioncancel"), TRANSITION_END = getVendorPrefixedEventName("transitionend"), topLevelEventsToReactNames = /* @__PURE__ */ new Map(), simpleEventPluginEvents = "abort auxClick beforeToggle cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error fullscreenChange fullscreenError gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(" ");
 	simpleEventPluginEvents.push("scrollEnd");
 	function registerSimpleEvent(domEventName, reactName) {
 		topLevelEventsToReactNames.set(domEventName, reactName);
@@ -2570,10 +2429,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			return;
 		}
 		console.error(error);
-	};
-	var concurrentQueues = [];
-	var concurrentQueuesIndex = 0;
-	var concurrentlyUpdatedLanes = 0;
+	}, concurrentQueues = [], concurrentQueuesIndex = 0, concurrentlyUpdatedLanes = 0;
 	function finishQueueingConcurrentUpdates() {
 		for (var endIndex = concurrentQueuesIndex, i = concurrentlyUpdatedLanes = concurrentQueuesIndex = 0; i < endIndex;) {
 			var fiber = concurrentQueues[i];
@@ -2769,15 +2625,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			stack: getStackByFiberInDevAndProd(source)
 		};
 	}
-	var forkStack = [];
-	var forkStackIndex = 0;
-	var treeForkProvider = null;
-	var treeForkCount = 0;
-	var idStack = [];
-	var idStackIndex = 0;
-	var treeContextProvider = null;
-	var treeContextId = 1;
-	var treeContextOverflow = "";
+	var forkStack = [], forkStackIndex = 0, treeForkProvider = null, treeForkCount = 0, idStack = [], idStackIndex = 0, treeContextProvider = null, treeContextId = 1, treeContextOverflow = "";
 	function pushTreeFork(workInProgress, totalChildren) {
 		forkStack[forkStackIndex++] = treeForkCount;
 		forkStack[forkStackIndex++] = treeForkProvider;
@@ -2819,12 +2667,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		treeContextOverflow = suspendedContext.overflow;
 		treeContextProvider = workInProgress;
 	}
-	var hydrationParentFiber = null;
-	var nextHydratableInstance = null;
-	var isHydrating = !1;
-	var hydrationErrors = null;
-	var rootOrSingletonContext = !1;
-	var HydrationMismatchException = Error(formatProdErrorMessage(519));
+	var hydrationParentFiber = null, nextHydratableInstance = null, isHydrating = !1, hydrationErrors = null, rootOrSingletonContext = !1, HydrationMismatchException = Error(formatProdErrorMessage(519));
 	function throwOnHydrationMismatch(fiber) {
 		queueHydrationError(createCapturedValueAtFiber(Error(formatProdErrorMessage(418, 1 < arguments.length && void 0 !== arguments[1] && arguments[1] ? "text" : "HTML", "")), fiber));
 		throw HydrationMismatchException;
@@ -2921,9 +2764,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	function queueHydrationError(error) {
 		null === hydrationErrors ? hydrationErrors = [error] : hydrationErrors.push(error);
 	}
-	var valueCursor = createCursor(null);
-	var currentlyRenderingFiber$1 = null;
-	var lastContextDependency = null;
+	var valueCursor = createCursor(null), currentlyRenderingFiber$1 = null, lastContextDependency = null;
 	function pushProvider(providerFiber, context, nextValue) {
 		push(valueCursor, context._currentValue);
 		context._currentValue = nextValue;
@@ -3064,10 +2905,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 				return listener();
 			});
 		};
-	};
-	var scheduleCallback$2 = Scheduler.unstable_scheduleCallback;
-	var NormalPriority = Scheduler.unstable_NormalPriority;
-	var CacheContext = {
+	}, scheduleCallback$2 = Scheduler.unstable_scheduleCallback, NormalPriority = Scheduler.unstable_NormalPriority, CacheContext = {
 		$$typeof: REACT_CONTEXT_TYPE,
 		Consumer: null,
 		Provider: null,
@@ -3104,10 +2942,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		root.transitionTypes = null;
 		return claimed;
 	}
-	var currentEntangledListeners = null;
-	var currentEntangledPendingCount = 0;
-	var currentEntangledLane = 0;
-	var currentEntangledActionThenable = null;
+	var currentEntangledListeners = null, currentEntangledPendingCount = 0, currentEntangledLane = 0, currentEntangledActionThenable = null;
 	function entangleAsyncAction(transition, thenable) {
 		if (null === currentEntangledListeners) {
 			var entangledListeners = currentEntangledListeners = [];
@@ -3189,10 +3024,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			pool: cacheFromPool
 		};
 	}
-	var SuspenseException = Error(formatProdErrorMessage(460));
-	var SuspenseyCommitException = Error(formatProdErrorMessage(474));
-	var SuspenseActionException = Error(formatProdErrorMessage(542));
-	var noopSuspenseyCommitThenable = { then: function() {} };
+	var SuspenseException = Error(formatProdErrorMessage(460)), SuspenseyCommitException = Error(formatProdErrorMessage(474)), SuspenseActionException = Error(formatProdErrorMessage(542)), noopSuspenseyCommitThenable = { then: function() {} };
 	function isThenableResolved(thenable) {
 		thenable = thenable.status;
 		return "fulfilled" === thenable || "rejected" === thenable;
@@ -3254,8 +3086,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	function checkIfUseWrappedInAsyncCatch(rejectedReason) {
 		if (rejectedReason === SuspenseException || rejectedReason === SuspenseActionException) throw Error(formatProdErrorMessage(483));
 	}
-	var thenableState$1 = null;
-	var thenableIndexCounter$1 = 0;
+	var thenableState$1 = null, thenableIndexCounter$1 = 0;
 	function unwrapThenable(thenable) {
 		var index = thenableIndexCounter$1;
 		thenableIndexCounter$1 += 1;
@@ -3518,9 +3349,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			}
 		};
 	}
-	var reconcileChildFibers = createChildReconciler(!0);
-	var mountChildFibers = createChildReconciler(!1);
-	var hasForceUpdate = !1;
+	var reconcileChildFibers = createChildReconciler(!0), mountChildFibers = createChildReconciler(!1), hasForceUpdate = !1;
 	function initializeUpdateQueue(fiber) {
 		fiber.updateQueue = {
 			baseState: fiber.memoizedState,
@@ -3702,8 +3531,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		var callbacks = updateQueue.callbacks;
 		if (null !== callbacks) for (updateQueue.callbacks = null, updateQueue = 0; updateQueue < callbacks.length; updateQueue++) callCallback(callbacks[updateQueue], context);
 	}
-	var currentTreeHiddenStackCursor = createCursor(null);
-	var prevEntangledRenderLanesCursor = createCursor(0);
+	var currentTreeHiddenStackCursor = createCursor(null), prevEntangledRenderLanesCursor = createCursor(0);
 	function pushHiddenContext(fiber, context) {
 		fiber = entangledRenderLanes;
 		push(prevEntangledRenderLanesCursor, fiber);
@@ -3719,8 +3547,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		pop(currentTreeHiddenStackCursor);
 		pop(prevEntangledRenderLanesCursor);
 	}
-	var suspenseHandlerStackCursor = createCursor(null);
-	var shellBoundary = null;
+	var suspenseHandlerStackCursor = createCursor(null), shellBoundary = null;
 	function pushPrimaryTreeSuspenseHandler(handler) {
 		var current = handler.alternate;
 		push(suspenseStackCursor, suspenseStackCursor.current & 1);
@@ -3776,17 +3603,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		}
 		return null;
 	}
-	var renderLanes = 0;
-	var currentlyRenderingFiber = null;
-	var currentHook = null;
-	var workInProgressHook = null;
-	var didScheduleRenderPhaseUpdate = !1;
-	var didScheduleRenderPhaseUpdateDuringThisPass = !1;
-	var shouldDoubleInvokeUserFnsInHooksDEV = !1;
-	var localIdCounter = 0;
-	var thenableIndexCounter = 0;
-	var thenableState = null;
-	var globalClientIdCounter = 0;
+	var renderLanes = 0, currentlyRenderingFiber = null, currentHook = null, workInProgressHook = null, didScheduleRenderPhaseUpdate = !1, didScheduleRenderPhaseUpdateDuringThisPass = !1, shouldDoubleInvokeUserFnsInHooksDEV = !1, localIdCounter = 0, thenableIndexCounter = 0, thenableState = null, globalClientIdCounter = 0;
 	function throwInvalidHookError() {
 		throw Error(formatProdErrorMessage(321));
 	}
@@ -4626,8 +4443,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		useMemoCache: throwInvalidHookError,
 		useCacheRefresh: throwInvalidHookError,
 		useEffectEvent: throwInvalidHookError
-	};
-	var HooksDispatcherOnMount = {
+	}, HooksDispatcherOnMount = {
 		readContext,
 		use,
 		useCallback: function(callback, deps) {
@@ -4771,8 +4587,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 				return ref.impl.apply(void 0, arguments);
 			};
 		}
-	};
-	var HooksDispatcherOnUpdate = {
+	}, HooksDispatcherOnUpdate = {
 		readContext,
 		use,
 		useCallback: updateCallback,
@@ -4806,8 +4621,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		useMemoCache,
 		useCacheRefresh: updateRefresh,
 		useEffectEvent: updateEvent
-	};
-	var HooksDispatcherOnRerender = {
+	}, HooksDispatcherOnRerender = {
 		readContext,
 		use,
 		useCallback: updateCallback,
@@ -5010,8 +4824,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		} while (null !== sourceFiber);
 		return !1;
 	}
-	var SelectiveHydrationException = Error(formatProdErrorMessage(461));
-	var didReceiveUpdate = !1;
+	var SelectiveHydrationException = Error(formatProdErrorMessage(461)), didReceiveUpdate = !1;
 	function reconcileChildren(current, workInProgress, nextChildren, renderLanes) {
 		workInProgress.child = null === current ? mountChildFibers(workInProgress, null, nextChildren, renderLanes) : reconcileChildFibers(workInProgress, current.child, nextChildren, renderLanes);
 	}
@@ -6342,8 +6155,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			captureCommitPhaseError(finishedWork, finishedWork.return, error);
 		}
 	}
-	var shouldStartViewTransition = !1;
-	var appearingViewTransitions = null;
+	var shouldStartViewTransition = !1, appearingViewTransitions = null;
 	function trackEnterViewTransitions(placement) {
 		if (30 === placement.tag || 0 !== (placement.subtreeFlags & 33554432)) shouldStartViewTransition = !0;
 	}
@@ -6508,16 +6320,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			changedParent = changedParent.sibling;
 		}
 	}
-	var offscreenSubtreeIsHidden = !1;
-	var offscreenSubtreeWasHidden = !1;
-	var offscreenDirectParentIsHidden = !1;
-	var needsFormReset = !1;
-	var PossiblyWeakSet = "function" === typeof WeakSet ? WeakSet : Set;
-	var nextEffect = null;
-	var viewTransitionContextChanged = !1;
-	var inUpdateViewTransition = !1;
-	var rootViewTransitionAffected = !1;
-	var rootViewTransitionNameCanceled = !1;
+	var offscreenSubtreeIsHidden = !1, offscreenSubtreeWasHidden = !1, offscreenDirectParentIsHidden = !1, needsFormReset = !1, PossiblyWeakSet = "function" === typeof WeakSet ? WeakSet : Set, nextEffect = null, viewTransitionContextChanged = !1, inUpdateViewTransition = !1, rootViewTransitionAffected = !1, rootViewTransitionNameCanceled = !1;
 	function commitBeforeMutationEffects(root, firstChild, committedLanes) {
 		root = root.containerInfo;
 		eventsEnabled = _enabled;
@@ -6816,8 +6619,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		fiber.stateNode = null;
 		fiber.updateQueue = null;
 	}
-	var hostParent = null;
-	var hostParentIsContainer = !1;
+	var hostParent = null, hostParentIsContainer = !1;
 	function recursivelyTraverseDeletionEffects(finishedRoot, nearestMountedAncestor, parent) {
 		for (parent = parent.child; null !== parent;) commitDeletionEffectsOnFiber(finishedRoot, nearestMountedAncestor, parent), parent = parent.sibling;
 	}
@@ -7490,7 +7292,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			case 22:
 				_finishedWork$memoize2 = finishedWork.stateNode;
 				id = finishedWork.alternate;
-				null !== finishedWork.memoizedState ? (isViewTransitionEligible && null !== id && null === id.memoizedState && restoreEnterOrExitViewTransitions(id), _finishedWork$memoize2._visibility & 2 ? recursivelyTraversePassiveMountEffects(finishedRoot, finishedWork, committedLanes, committedTransitions) : recursivelyTraverseAtomicPassiveEffects(finishedRoot, finishedWork)) : (isViewTransitionEligible && null !== id && null !== id.memoizedState && restoreEnterOrExitViewTransitions(finishedWork), _finishedWork$memoize2._visibility & 2 ? recursivelyTraversePassiveMountEffects(finishedRoot, finishedWork, committedLanes, committedTransitions) : (_finishedWork$memoize2._visibility |= 2, recursivelyTraverseReconnectPassiveEffects(finishedRoot, finishedWork, committedLanes, committedTransitions, 0 !== (finishedWork.subtreeFlags & 10256) || !1)));
+				null !== finishedWork.memoizedState ? (isViewTransitionEligible && null !== id && null === id.memoizedState && restoreEnterOrExitViewTransitions(id), _finishedWork$memoize2._visibility & 2 ? recursivelyTraversePassiveMountEffects(finishedRoot, finishedWork, committedLanes, committedTransitions) : recursivelyTraverseAtomicPassiveEffects(finishedRoot, finishedWork)) : (isViewTransitionEligible && null !== id && null !== id.memoizedState && restoreEnterOrExitViewTransitions(finishedWork), _finishedWork$memoize2._visibility & 2 ? recursivelyTraversePassiveMountEffects(finishedRoot, finishedWork, committedLanes, committedTransitions) : (_finishedWork$memoize2._visibility |= 2, recursivelyTraverseReconnectPassiveEffects(finishedRoot, finishedWork, committedLanes, committedTransitions, 0 !== (finishedWork.subtreeFlags & 10256))));
 				flags & 2048 && commitOffscreenPassiveMountEffects(id, finishedWork);
 				break;
 			case 24:
@@ -7505,7 +7307,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		}
 	}
 	function recursivelyTraverseReconnectPassiveEffects(finishedRoot$jscomp$0, parentFiber, committedLanes$jscomp$0, committedTransitions$jscomp$0, includeWorkInProgressEffects) {
-		includeWorkInProgressEffects = includeWorkInProgressEffects && (0 !== (parentFiber.subtreeFlags & 10256) || !1);
+		includeWorkInProgressEffects = includeWorkInProgressEffects && 0 !== (parentFiber.subtreeFlags & 10256);
 		for (parentFiber = parentFiber.child; null !== parentFiber;) {
 			var finishedRoot = finishedRoot$jscomp$0, finishedWork = parentFiber, committedLanes = committedLanes$jscomp$0, committedTransitions = committedTransitions$jscomp$0, flags = finishedWork.flags;
 			switch (finishedWork.tag) {
@@ -7699,44 +7501,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		cacheSignal: function() {
 			return readContext(CacheContext).controller.signal;
 		}
-	};
-	var PossiblyWeakMap = "function" === typeof WeakMap ? WeakMap : Map;
-	var executionContext = 0;
-	var workInProgressRoot = null;
-	var workInProgress = null;
-	var workInProgressRootRenderLanes = 0;
-	var workInProgressSuspendedReason = 0;
-	var workInProgressThrownValue = null;
-	var workInProgressRootDidSkipSuspendedSiblings = !1;
-	var workInProgressRootIsPrerendering = !1;
-	var workInProgressRootDidAttachPingListener = !1;
-	var entangledRenderLanes = 0;
-	var workInProgressRootExitStatus = 0;
-	var workInProgressRootSkippedLanes = 0;
-	var workInProgressRootInterleavedUpdatedLanes = 0;
-	var workInProgressRootPingedLanes = 0;
-	var workInProgressDeferredLane = 0;
-	var workInProgressSuspendedRetryLanes = 0;
-	var workInProgressRootConcurrentErrors = null;
-	var workInProgressRootRecoverableErrors = null;
-	var workInProgressRootDidIncludeRecursiveRenderUpdate = !1;
-	var globalMostRecentFallbackTime = 0;
-	var globalMostRecentTransitionTime = 0;
-	var workInProgressRootRenderTargetTime = 1e400;
-	var workInProgressTransitions = null;
-	var legacyErrorBoundariesThatAlreadyFailed = null;
-	var pendingEffectsStatus = 0;
-	var pendingEffectsRoot = null;
-	var pendingFinishedWork = null;
-	var pendingEffectsLanes = 0;
-	var pendingEffectsRemainingLanes = 0;
-	var pendingPassiveTransitions = null;
-	var pendingRecoverableErrors = null;
-	var pendingViewTransition = null;
-	var pendingViewTransitionEvents = null;
-	var pendingTransitionTypes = null;
-	var nestedUpdateCount = 0;
-	var rootWithNestedUpdates = null;
+	}, PossiblyWeakMap = "function" === typeof WeakMap ? WeakMap : Map, executionContext = 0, workInProgressRoot = null, workInProgress = null, workInProgressRootRenderLanes = 0, workInProgressSuspendedReason = 0, workInProgressThrownValue = null, workInProgressRootDidSkipSuspendedSiblings = !1, workInProgressRootIsPrerendering = !1, workInProgressRootDidAttachPingListener = !1, entangledRenderLanes = 0, workInProgressRootExitStatus = 0, workInProgressRootSkippedLanes = 0, workInProgressRootInterleavedUpdatedLanes = 0, workInProgressRootPingedLanes = 0, workInProgressDeferredLane = 0, workInProgressSuspendedRetryLanes = 0, workInProgressRootConcurrentErrors = null, workInProgressRootRecoverableErrors = null, workInProgressRootDidIncludeRecursiveRenderUpdate = !1, globalMostRecentFallbackTime = 0, globalMostRecentTransitionTime = 0, workInProgressRootRenderTargetTime = 1e400, workInProgressTransitions = null, legacyErrorBoundariesThatAlreadyFailed = null, pendingEffectsStatus = 0, pendingEffectsRoot = null, pendingFinishedWork = null, pendingEffectsLanes = 0, pendingEffectsRemainingLanes = 0, pendingPassiveTransitions = null, pendingRecoverableErrors = null, pendingViewTransition = null, pendingViewTransitionEvents = null, pendingTransitionTypes = null, nestedUpdateCount = 0, rootWithNestedUpdates = null;
 	function requestUpdateLane() {
 		return 0 !== (executionContext & 2) && 0 !== workInProgressRootRenderLanes ? workInProgressRootRenderLanes & -workInProgressRootRenderLanes : null !== ReactSharedInternals.T ? requestTransitionLane() : resolveUpdatePriority();
 	}
@@ -8488,12 +8253,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	function scheduleCallback$1(priorityLevel, callback) {
 		return scheduleCallback$3(priorityLevel, callback);
 	}
-	var firstScheduledRoot = null;
-	var lastScheduledRoot = null;
-	var didScheduleMicrotask = !1;
-	var mightHavePendingSyncWork = !1;
-	var isFlushingWork = !1;
-	var currentEventTransitionLane = 0;
+	var firstScheduledRoot = null, lastScheduledRoot = null, didScheduleMicrotask = !1, mightHavePendingSyncWork = !1, isFlushingWork = !1, currentEventTransitionLane = 0;
 	function ensureRootIsScheduled(root) {
 		root !== lastScheduledRoot && null === root.next && (null === lastScheduledRoot ? firstScheduledRoot = lastScheduledRoot = root : lastScheduledRoot = lastScheduledRoot.next = root);
 		mightHavePendingSyncWork = !0;
@@ -8671,8 +8431,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	registerTwoPhaseEvent("onCompositionEnd", "compositionend focusout keydown keypress keyup mousedown".split(" "));
 	registerTwoPhaseEvent("onCompositionStart", "compositionstart focusout keydown keypress keyup mousedown".split(" "));
 	registerTwoPhaseEvent("onCompositionUpdate", "compositionupdate focusout keydown keypress keyup mousedown".split(" "));
-	var mediaEventTypes = "abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(" ");
-	var nonDelegatedEvents = new Set("beforetoggle cancel close invalid load scroll scrollend toggle".split(" ").concat(mediaEventTypes));
+	var mediaEventTypes = "abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(" "), nonDelegatedEvents = new Set("beforetoggle cancel close invalid load scroll scrollend toggle".split(" ").concat(mediaEventTypes));
 	function processDispatchQueue(dispatchQueue, eventSystemFlags) {
 		eventSystemFlags = 0 !== (eventSystemFlags & 4);
 		for (var i = 0; i < dispatchQueue.length; i++) {
@@ -9015,8 +8774,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			listeners
 		});
 	}
-	var NORMALIZE_NEWLINES_REGEX = /\r\n?/g;
-	var NORMALIZE_NULL_AND_REPLACEMENT_REGEX = /\u0000|\uFFFD/g;
+	var NORMALIZE_NEWLINES_REGEX = /\r\n?/g, NORMALIZE_NULL_AND_REPLACEMENT_REGEX = /\u0000|\uFFFD/g;
 	function normalizeMarkupForTextOrAttribute(markup) {
 		return ("string" === typeof markup ? markup : "" + markup).replace(NORMALIZE_NEWLINES_REGEX, "\n").replace(NORMALIZE_NULL_AND_REPLACEMENT_REGEX, "");
 	}
@@ -9606,8 +9364,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		}
 		return navigator.connection && (count = navigator.connection.downlink, "number" === typeof count) ? count : 5;
 	}
-	var eventsEnabled = null;
-	var selectionInformation = null;
+	var eventsEnabled = null, selectionInformation = null;
 	function getOwnerDocumentFromRootContainer(rootContainerElement) {
 		return 9 === rootContainerElement.nodeType ? rootContainerElement : rootContainerElement.ownerDocument;
 	}
@@ -9648,11 +9405,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		currentPopstateTransitionEvent = null;
 		return !1;
 	}
-	var scheduleTimeout = "function" === typeof setTimeout ? setTimeout : void 0;
-	var cancelTimeout = "function" === typeof clearTimeout ? clearTimeout : void 0;
-	var localPromise = "function" === typeof Promise ? Promise : void 0;
-	var localRequestAnimationFrame = "function" === typeof requestAnimationFrame ? requestAnimationFrame : scheduleTimeout;
-	var scheduleMicrotask = "function" === typeof queueMicrotask ? queueMicrotask : "undefined" !== typeof localPromise ? function(callback) {
+	var scheduleTimeout = "function" === typeof setTimeout ? setTimeout : void 0, cancelTimeout = "function" === typeof clearTimeout ? clearTimeout : void 0, localPromise = "function" === typeof Promise ? Promise : void 0, localRequestAnimationFrame = "function" === typeof requestAnimationFrame ? requestAnimationFrame : scheduleTimeout, scheduleMicrotask = "function" === typeof queueMicrotask ? queueMicrotask : "undefined" !== typeof localPromise ? function(callback) {
 		return localPromise.resolve(null).then(callback).catch(handleErrorInNextTick);
 	} : scheduleTimeout;
 	function handleErrorInNextTick(error) {
@@ -10003,8 +9756,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		observer.unobserve(child);
 		return !1;
 	}
-	var pendingIntersectionUnobserves = [];
-	var intersectionUnobserveScheduled = !1;
+	var pendingIntersectionUnobserves = [], intersectionUnobserveScheduled = !1;
 	function schedulePendingIntersectionUnobserve(fragmentInstance, observer, instance) {
 		pendingIntersectionUnobserves.push({
 			fragmentInstance,
@@ -10359,8 +10111,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		for (var attributes = instance.attributes; attributes.length;) instance.removeAttributeNode(attributes[0]);
 		detachDeletedInstance(instance);
 	}
-	var preloadPropsMap = /* @__PURE__ */ new Map();
-	var preconnectsSet = /* @__PURE__ */ new Set();
+	var preloadPropsMap = /* @__PURE__ */ new Map(), preconnectsSet = /* @__PURE__ */ new Set();
 	function getHoistableRoot(container) {
 		if ("function" === typeof container.getRootNode) {
 			var rootNode = container.getRootNode();
@@ -11136,14 +10887,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 			default: return 32;
 		}
 	}
-	var hasScheduledReplayAttempt = !1;
-	var queuedFocus = null;
-	var queuedDrag = null;
-	var queuedMouse = null;
-	var queuedPointers = /* @__PURE__ */ new Map();
-	var queuedPointerCaptures = /* @__PURE__ */ new Map();
-	var queuedExplicitHydrationTargets = [];
-	var discreteReplayableEvents = "mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset".split(" ");
+	var hasScheduledReplayAttempt = !1, queuedFocus = null, queuedDrag = null, queuedMouse = null, queuedPointers = /* @__PURE__ */ new Map(), queuedPointerCaptures = /* @__PURE__ */ new Map(), queuedExplicitHydrationTargets = [], discreteReplayableEvents = "mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset".split(" ");
 	function clearIfContinuousEvent(domEventName, nativeEvent) {
 		switch (domEventName) {
 			case "focusin":
@@ -11460,13 +11204,13 @@ var defaultAttributes = {
 	strokeLinejoin: "round"
 };
 // node_modules/lucide-react/dist/esm/Icon.js
-var import_react = require_react();
 /**
 * @license lucide-react v0.546.0 - ISC
 *
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var import_react = require_react();
 var Icon = import_react.forwardRef(({ color = "currentColor", size = 24, strokeWidth = 2, absoluteStrokeWidth, className = "", children, iconNode, ...rest }, ref) => import_react.createElement("svg", {
 	ref,
 	...defaultAttributes,
@@ -11691,9 +11435,3090 @@ var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((expor
 var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_jsx_runtime_production();
 }));
-// src/components/FloatingBackground.tsx
+// src/components/SeaCreatures.tsx
 var import_client = require_client();
 var import_jsx_runtime = require_jsx_runtime();
+function WhaleSvg({ gradId, flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "250",
+		height: "112",
+		viewBox: "0 0 250 112",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 22px rgba(56,189,248,0.48)) drop-shadow(0 10px 24px rgba(0,0,0,0.45))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+				id: gradId,
+				x1: "220",
+				y1: "24",
+				x2: "30",
+				y2: "86",
+				gradientUnits: "userSpaceOnUse",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#38bdf8"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "55%",
+						stopColor: "#1d4ed8"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#1e3a8a"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				stroke: "#bae6fd",
+				strokeOpacity: "0.65",
+				strokeWidth: "2.4",
+				strokeLinecap: "round",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M188 26 Q182 10 172 6" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M192 26 Q198 10 210 7" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M190 25 L190 4" })
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("g", {
+				className: "animate-fish-tail",
+				style: {
+					"--tail-dur": "1.15s",
+					transformBox: "view-box",
+					transformOrigin: "42px 58px"
+				},
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M44 58 L8 28 Q22 46 18 58 Q22 70 10 88 L44 63 Z",
+					fill: "#1d4ed8",
+					stroke: "#7dd3fc",
+					strokeOpacity: "0.55",
+					strokeWidth: "1.4"
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M98 34 Q112 22 122 33 Z",
+				fill: "#1e40af",
+				stroke: "#7dd3fc",
+				strokeOpacity: "0.5",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M36 58 C68 24 166 18 228 46 C238 52 238 66 226 73 C186 92 86 90 36 62 Z",
+				fill: `url(#${gradId})`,
+				stroke: "#bae6fd",
+				strokeOpacity: "0.55",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M90 73 C136 86 196 82 226 68 C210 73 160 76 90 73 Z",
+				fill: "#e0f2fe",
+				fillOpacity: "0.65"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				stroke: "#bae6fd",
+				strokeOpacity: "0.45",
+				strokeWidth: "1.5",
+				strokeLinecap: "round",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M150 74 Q182 78 214 68" }), /* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M138 78 Q174 83 206 73" })]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M158 64 Q138 92 118 92 Q132 76 142 62 Z",
+				fill: "#1e3a8a",
+				stroke: "#7dd3fc",
+				strokeOpacity: "0.55",
+				strokeWidth: "1.3"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M196 67 Q214 66 229 61",
+				stroke: "#0c4a6e",
+				strokeWidth: "2",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "204",
+				cy: "52",
+				r: "3.4",
+				fill: "#ffffff"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "205.2",
+				cy: "52",
+				r: "1.8",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "205.8",
+				cy: "51.2",
+				r: "0.7",
+				fill: "#ffffff"
+			})
+		]
+	});
+}
+function DolphinSvg({ gradId, flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "148",
+		height: "66",
+		viewBox: "0 0 148 66",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 14px rgba(103,232,249,0.55))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+				id: gradId,
+				x1: "138",
+				y1: "16",
+				x2: "22",
+				y2: "48",
+				gradientUnits: "userSpaceOnUse",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#67e8f9"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "55%",
+						stopColor: "#0284c7"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#1e3a8a"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsx("g", {
+				className: "animate-fish-tail",
+				style: {
+					"--tail-dur": "0.66s",
+					transformBox: "view-box",
+					transformOrigin: "28px 37px"
+				},
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M30 37 L6 20 Q15 32 13 38 Q15 44 8 54 L30 40 Z",
+					fill: "#0284c7",
+					stroke: "#bae6fd",
+					strokeOpacity: "0.6",
+					strokeWidth: "1"
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M64 23 Q74 5 84 10 Q80 18 86 24 Z",
+				fill: "#0369a1",
+				stroke: "#bae6fd",
+				strokeOpacity: "0.6",
+				strokeWidth: "1"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M26 38 C52 14 104 16 126 32 L143 37 Q132 42 122 41 C98 50 54 50 26 40 Z",
+				fill: `url(#${gradId})`,
+				stroke: "#e0f2fe",
+				strokeOpacity: "0.6",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M46 41 C72 48 104 46 124 39 C104 42 72 43 46 41 Z",
+				fill: "#e0f2fe",
+				fillOpacity: "0.72"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M98 39 L84 56 Q96 50 108 40 Z",
+				fill: "#0369a1",
+				stroke: "#bae6fd",
+				strokeOpacity: "0.55",
+				strokeWidth: "1"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "118",
+				cy: "31",
+				r: "2.2",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "118.7",
+				cy: "30.4",
+				r: "0.8",
+				fill: "#ffffff"
+			})
+		]
+	});
+}
+function TurtleSvg({ gradId, flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "112",
+		height: "74",
+		viewBox: "0 0 112 74",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 14px rgba(52,211,153,0.52))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("radialGradient", {
+				id: gradId,
+				cx: "52%",
+				cy: "40%",
+				r: "55%",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#6ee7b7"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "55%",
+						stopColor: "#059669"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#064e3b"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M22 44 Q8 54 14 60 Q28 56 32 46 Z",
+				fill: "#10b981",
+				fillOpacity: "0.85"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M74 44 Q82 62 72 68 Q60 58 58 46 Z",
+				fill: "#34d399",
+				fillOpacity: "0.92"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M68 24 Q74 10 82 14 Q78 24 72 28 Z",
+				fill: "#10b981",
+				fillOpacity: "0.72"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M80 34 C90 28 106 30 106 38 C106 46 90 48 80 42 Z",
+				fill: "#34d399",
+				stroke: "#a7f3d0",
+				strokeOpacity: "0.6",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "98",
+				cy: "36",
+				r: "2",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "98.6",
+				cy: "35.4",
+				r: "0.65",
+				fill: "#ffffff"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M18 42 C24 14 76 12 84 42 C68 52 34 52 18 42 Z",
+				fill: `url(#${gradId})`,
+				stroke: "#fde047",
+				strokeOpacity: "0.62",
+				strokeWidth: "1.6"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				stroke: "#d1fae5",
+				strokeOpacity: "0.5",
+				strokeWidth: "1.4",
+				strokeLinecap: "round",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M40 24 L62 24 L68 38 L52 44 L34 38 Z" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M40 24 L30 28" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M62 24 L74 28" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M52 24 L52 44" })
+				]
+			})
+		]
+	});
+}
+function MantaRaySvg({ gradId, flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "156",
+		height: "78",
+		viewBox: "0 0 156 78",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 15px rgba(56,189,248,0.5))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+				id: gradId,
+				x1: "140",
+				y1: "22",
+				x2: "36",
+				y2: "58",
+				gradientUnits: "userSpaceOnUse",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#38bdf8"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "55%",
+						stopColor: "#312e81"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#0f172a"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M52 42 Q26 48 6 42",
+				stroke: "#7dd3fc",
+				strokeOpacity: "0.72",
+				strokeWidth: "2.2",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M50 42 C72 20 88 8 106 8 C98 22 106 32 138 38 C114 48 102 58 108 70 C88 68 72 56 50 42 Z",
+				fill: `url(#${gradId})`,
+				stroke: "#bae6fd",
+				strokeOpacity: "0.65",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M132 36 L146 31 L140 40 Z",
+				fill: "#38bdf8",
+				fillOpacity: "0.85"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "96",
+				cy: "36",
+				r: "2.2",
+				fill: "#e0f2fe",
+				fillOpacity: "0.7"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "86",
+				cy: "40",
+				r: "1.8",
+				fill: "#e0f2fe",
+				fillOpacity: "0.6"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "98",
+				cy: "44",
+				r: "2",
+				fill: "#e0f2fe",
+				fillOpacity: "0.65"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "122",
+				cy: "39",
+				r: "1.8",
+				fill: "#0f172a"
+			})
+		]
+	});
+}
+function SwordfishSvg({ gradId, flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "156",
+		height: "56",
+		viewBox: "0 0 156 56",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 13px rgba(147,197,253,0.55))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+				id: gradId,
+				x1: "120",
+				y1: "18",
+				x2: "26",
+				y2: "38",
+				gradientUnits: "userSpaceOnUse",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#e0f2fe"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "50%",
+						stopColor: "#3b82f6"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#1e3a8a"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsx("g", {
+				className: "animate-fish-tail",
+				style: {
+					"--tail-dur": "0.42s",
+					transformBox: "view-box",
+					transformOrigin: "28px 30px"
+				},
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M30 30 L8 12 Q18 24 16 30 Q18 36 8 48 L30 32 Z",
+					fill: "#60a5fa"
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M74 22 L90 4 Q96 14 96 22 Z",
+				fill: "#3b82f6",
+				stroke: "#bae6fd",
+				strokeOpacity: "0.65",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M116 28 L154 27 L116 32 Z",
+				fill: "#e0f2fe"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M26 30 C48 16 96 16 122 29 C96 42 48 42 26 30 Z",
+				fill: `url(#${gradId})`,
+				stroke: "#bfdbfe",
+				strokeOpacity: "0.55",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "108",
+				cy: "27",
+				r: "2.2",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "108.6",
+				cy: "26.4",
+				r: "0.8",
+				fill: "#ffffff"
+			})
+		]
+	});
+}
+function AngelfishSvg({ gradId, flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "74",
+		height: "82",
+		viewBox: "0 0 74 82",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 12px rgba(251,191,36,0.56))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+				id: gradId,
+				x1: "60",
+				y1: "16",
+				x2: "18",
+				y2: "66",
+				gradientUnits: "userSpaceOnUse",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#fef08a"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "55%",
+						stopColor: "#f59e0b"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#0284c7"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsx("g", {
+				className: "animate-fish-tail",
+				style: {
+					"--tail-dur": "0.52s",
+					transformBox: "view-box",
+					transformOrigin: "20px 41px"
+				},
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M22 41 L5 28 Q10 41 5 54 Z",
+					fill: "#38bdf8",
+					fillOpacity: "0.85"
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M20 34 Q30 6 44 2 Q40 20 52 28 Z",
+				fill: "#fbbf24",
+				fillOpacity: "0.82"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M20 48 Q30 76 44 80 Q40 62 52 54 Z",
+				fill: "#38bdf8",
+				fillOpacity: "0.82"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M18 41 C28 24 50 22 66 41 C50 60 28 58 18 41 Z",
+				fill: `url(#${gradId})`,
+				stroke: "#fef9c3",
+				strokeOpacity: "0.65",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M36 28 L34 54",
+				stroke: "#0f172a",
+				strokeOpacity: "0.65",
+				strokeWidth: "4",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M48 28 L46 54",
+				stroke: "#0f172a",
+				strokeOpacity: "0.58",
+				strokeWidth: "3.2",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "56",
+				cy: "39",
+				r: "2.6",
+				fill: "#ffffff"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "56.8",
+				cy: "39",
+				r: "1.4",
+				fill: "#0f172a"
+			})
+		]
+	});
+}
+function PufferfishSvg({ gradId, flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "74",
+		height: "66",
+		viewBox: "0 0 74 66",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 12px rgba(253,224,71,0.52))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("radialGradient", {
+				id: gradId,
+				cx: "55%",
+				cy: "38%",
+				r: "55%",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#fef9c3"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "60%",
+						stopColor: "#facc15"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#d97706"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				fill: "#fde047",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M38 10 L35 2 L41 10 Z" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M26 14 L19 7 L29 12 Z" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M50 14 L57 7 L53 16 Z" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M22 26 L12 22 L21 30 Z" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M24 44 L15 50 L27 48 Z" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M38 56 L36 64 L42 56 Z" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M50 52 L58 58 L53 48 Z" })
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("g", {
+				className: "animate-fish-tail",
+				style: {
+					"--tail-dur": "0.45s",
+					transformBox: "view-box",
+					transformOrigin: "18px 34px"
+				},
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M18 34 L5 24 Q8 34 5 44 Z",
+					fill: "#f59e0b"
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "40",
+				cy: "34",
+				r: "22",
+				fill: `url(#${gradId})`,
+				stroke: "#fef08a",
+				strokeOpacity: "0.65",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M26 44 C36 53 50 52 57 42 C48 47 35 48 26 44 Z",
+				fill: "#fffbeb",
+				fillOpacity: "0.72"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "32",
+				cy: "24",
+				r: "2.2",
+				fill: "#b45309",
+				fillOpacity: "0.4"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "42",
+				cy: "21",
+				r: "2",
+				fill: "#b45309",
+				fillOpacity: "0.35"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "28",
+				cy: "34",
+				r: "1.8",
+				fill: "#b45309",
+				fillOpacity: "0.35"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "52",
+				cy: "30",
+				r: "4",
+				fill: "#ffffff"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "53.2",
+				cy: "30",
+				r: "2.2",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "54",
+				cy: "29",
+				r: "0.8",
+				fill: "#ffffff"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
+				cx: "62",
+				cy: "36",
+				rx: "2.6",
+				ry: "3.2",
+				fill: "#b45309"
+			})
+		]
+	});
+}
+function JellyfishSvg({ gradId, tint }) {
+	const palette = tint === "pink" ? {
+		top: "#fbcfe8",
+		mid: "#ec4899",
+		tent: "#f472b6",
+		glow: "rgba(236,72,153,0.62)"
+	} : tint === "cyan" ? {
+		top: "#cffafe",
+		mid: "#06b6d4",
+		tent: "#67e8f9",
+		glow: "rgba(34,211,238,0.6)"
+	} : {
+		top: "#ede9fe",
+		mid: "#8b5cf6",
+		tent: "#c4b5fd",
+		glow: "rgba(139,92,246,0.6)"
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "64",
+		height: "92",
+		viewBox: "0 0 64 92",
+		fill: "none",
+		className: "overflow-visible",
+		style: { filter: `drop-shadow(0 0 14px ${palette.glow})` },
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("radialGradient", {
+				id: gradId,
+				cx: "50%",
+				cy: "28%",
+				r: "65%",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+					offset: "0%",
+					stopColor: palette.top,
+					stopOpacity: "0.95"
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+					offset: "100%",
+					stopColor: palette.mid,
+					stopOpacity: "0.72"
+				})]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				stroke: palette.tent,
+				strokeOpacity: "0.82",
+				strokeWidth: "2.2",
+				strokeLinecap: "round",
+				fill: "none",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M18 38 Q12 56 18 72 Q22 82 16 90" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M27 40 Q32 58 24 76 Q22 84 26 91" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M37 40 Q32 58 40 76 Q42 84 38 91" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M46 38 Q52 56 46 72 Q42 82 48 90" })
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M8 36 C8 12 56 12 56 36 C48 43 38 36 32 42 C26 36 16 43 8 36 Z",
+				fill: `url(#${gradId})`,
+				stroke: "#ffffff",
+				strokeOpacity: "0.55",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M18 22 Q32 14 46 22",
+				stroke: "#ffffff",
+				strokeOpacity: "0.55",
+				strokeWidth: "2",
+				strokeLinecap: "round"
+			})
+		]
+	});
+}
+function OctopusSvg({ gradId }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "84",
+		height: "88",
+		viewBox: "0 0 84 88",
+		fill: "none",
+		className: "overflow-visible",
+		style: { filter: "drop-shadow(0 0 15px rgba(244,63,94,0.55))" },
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("radialGradient", {
+				id: gradId,
+				cx: "48%",
+				cy: "32%",
+				r: "60%",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#fda4af"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "60%",
+						stopColor: "#e11d48"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#881337"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				stroke: "#fb7185",
+				strokeWidth: "6",
+				strokeLinecap: "round",
+				fill: "none",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M26 48 Q12 62 18 76 Q22 82 28 76" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M36 52 Q28 70 36 82" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M48 52 Q56 70 48 82" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M58 48 Q72 62 66 76 Q62 82 56 76" })
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M20 38 C20 10 64 10 64 38 C64 52 54 56 42 56 C30 56 20 52 20 38 Z",
+				fill: `url(#${gradId})`,
+				stroke: "#fecdd3",
+				strokeOpacity: "0.55",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "34",
+				cy: "40",
+				r: "5",
+				fill: "#ffffff"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "35",
+				cy: "40",
+				r: "2.6",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "36",
+				cy: "39",
+				r: "0.9",
+				fill: "#ffffff"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "50",
+				cy: "40",
+				r: "5",
+				fill: "#ffffff"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "49",
+				cy: "40",
+				r: "2.6",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "48",
+				cy: "39",
+				r: "0.9",
+				fill: "#ffffff"
+			})
+		]
+	});
+}
+function SeahorseSvg({ gradId, flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "50",
+		height: "84",
+		viewBox: "0 0 50 84",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 12px rgba(251,191,36,0.58))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+				id: gradId,
+				x1: "16",
+				y1: "8",
+				x2: "34",
+				y2: "76",
+				gradientUnits: "userSpaceOnUse",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#fef08a"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "55%",
+						stopColor: "#f59e0b"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#c2410c"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M16 36 L5 31 L6 45 Z",
+				fill: "#fde047",
+				fillOpacity: "0.78"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M28 10 C18 8 14 16 18 24 C12 34 14 48 22 58 C26 64 26 72 20 74 C14 76 12 68 18 66 C20 65 20 60 15 62 C8 66 10 80 22 80 C34 80 36 66 30 56 C38 46 38 30 28 24 L42 22 L42 18 L28 18 C32 14 32 11 28 10 Z",
+				fill: `url(#${gradId})`,
+				stroke: "#fef9c3",
+				strokeOpacity: "0.55",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "24",
+				cy: "17",
+				r: "2.2",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "24.6",
+				cy: "16.4",
+				r: "0.7",
+				fill: "#ffffff"
+			})
+		]
+	});
+}
+function CrabSvg({ gradId }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "86",
+		height: "54",
+		viewBox: "0 0 86 54",
+		fill: "none",
+		className: "overflow-visible",
+		style: { filter: "drop-shadow(0 0 12px rgba(239,68,68,0.56))" },
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("radialGradient", {
+				id: gradId,
+				cx: "50%",
+				cy: "35%",
+				r: "58%",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#fca5a5"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "55%",
+						stopColor: "#ef4444"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#991b1b"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				stroke: "#f87171",
+				strokeWidth: "3.2",
+				strokeLinecap: "round",
+				fill: "none",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M22 34 L10 38 L6 48" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M26 40 L14 46 L12 52" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M64 34 L76 38 L80 48" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M60 40 L72 46 L74 52" })
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M24 28 Q12 20 14 10 Q20 14 20 20 Q24 12 26 8 Q32 18 26 28 Z",
+				fill: "#ef4444",
+				stroke: "#fecaca",
+				strokeOpacity: "0.55",
+				strokeWidth: "1"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M62 28 Q74 20 72 10 Q66 14 66 20 Q62 12 60 8 Q54 18 60 28 Z",
+				fill: "#ef4444",
+				stroke: "#fecaca",
+				strokeOpacity: "0.55",
+				strokeWidth: "1"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
+				cx: "43",
+				cy: "34",
+				rx: "22",
+				ry: "14",
+				fill: `url(#${gradId})`,
+				stroke: "#fecaca",
+				strokeOpacity: "0.55",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: "35",
+				y1: "22",
+				x2: "34",
+				y2: "14",
+				stroke: "#ef4444",
+				strokeWidth: "3",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: "51",
+				y1: "22",
+				x2: "52",
+				y2: "14",
+				stroke: "#ef4444",
+				strokeWidth: "3",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "34",
+				cy: "14",
+				r: "3",
+				fill: "#ffffff"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "34",
+				cy: "14",
+				r: "1.5",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "52",
+				cy: "14",
+				r: "3",
+				fill: "#ffffff"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "52",
+				cy: "14",
+				r: "1.5",
+				fill: "#0f172a"
+			})
+		]
+	});
+}
+function StarfishSvg({ color }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "56",
+		height: "56",
+		viewBox: "0 0 56 56",
+		fill: "none",
+		className: "overflow-visible",
+		style: { filter: `drop-shadow(0 0 12px ${color})` },
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M28 4 L34 20 L51 20 L37 31 L42 48 L28 38 L14 48 L19 31 L5 20 L22 20 Z",
+				fill: color,
+				stroke: "#fef9c3",
+				strokeOpacity: "0.65",
+				strokeWidth: "1.4",
+				strokeLinejoin: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "28",
+				cy: "27",
+				r: "2.2",
+				fill: "#ffffff",
+				fillOpacity: "0.7"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "28",
+				cy: "16",
+				r: "1.4",
+				fill: "#ffffff",
+				fillOpacity: "0.55"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "19",
+				cy: "24",
+				r: "1.4",
+				fill: "#ffffff",
+				fillOpacity: "0.55"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "37",
+				cy: "24",
+				r: "1.4",
+				fill: "#ffffff",
+				fillOpacity: "0.55"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "22",
+				cy: "36",
+				r: "1.4",
+				fill: "#ffffff",
+				fillOpacity: "0.55"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "34",
+				cy: "36",
+				r: "1.4",
+				fill: "#ffffff",
+				fillOpacity: "0.55"
+			})
+		]
+	});
+}
+function SeaCreaturesLayer() {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "20%",
+				left: 0,
+				"--sail-dur": "42s",
+				"--vessel-opacity": "0.88",
+				animationDelay: "-9s"
+			},
+			className: "animate-sail-right absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-left scale-[0.75] sm:scale-[1.22]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(WhaleSvg, {
+					gradId: "whale-grad-1",
+					flipped: false
+				})
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "70%",
+				left: 0,
+				"--sail-dur": "48s",
+				"--vessel-opacity": "0.78",
+				animationDelay: "-30s"
+			},
+			className: "animate-sail-left absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-left scale-[0.65] sm:scale-[1.08]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(WhaleSvg, {
+					gradId: "whale-grad-2",
+					flipped: true
+				})
+			})
+		}),
+		[
+			{
+				top: "9%",
+				dir: "right",
+				dur: "20s",
+				delay: "-4s",
+				scale: "scale-[0.78] sm:scale-[1.12]",
+				bob: "-26px",
+				op: .9
+			},
+			{
+				top: "44%",
+				dir: "left",
+				dur: "22s",
+				delay: "-13s",
+				scale: "scale-[0.72] sm:scale-[1.05]",
+				bob: "24px",
+				op: .86
+			},
+			{
+				top: "74%",
+				dir: "right",
+				dur: "24s",
+				delay: "-18s",
+				scale: "scale-[0.68] sm:scale-[0.98]",
+				bob: "-22px",
+				op: .84
+			}
+		].map((d, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: d.top,
+				left: 0,
+				"--swim-dur": d.dur,
+				"--swim-bob": d.bob,
+				"--fish-opacity": String(d.op),
+				animationDelay: d.delay
+			},
+			className: `absolute select-none ${d.dir === "right" ? "animate-swim-right" : "animate-swim-left"}`,
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: `origin-center ${d.scale}`,
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(DolphinSvg, {
+					gradId: `dolphin-grad-${i}`,
+					flipped: d.dir === "left"
+				})
+			})
+		}, `dolphin-${i}`)),
+		[
+			{
+				top: "24%",
+				dir: "left",
+				dur: "29s",
+				delay: "-7s",
+				scale: "scale-[0.8] sm:scale-[1.2]",
+				bob: "18px",
+				op: .88
+			},
+			{
+				top: "52%",
+				dir: "right",
+				dur: "31s",
+				delay: "-19s",
+				scale: "scale-[0.78] sm:scale-[1.15]",
+				bob: "-16px",
+				op: .86
+			},
+			{
+				top: "82%",
+				dir: "left",
+				dur: "27s",
+				delay: "-12s",
+				scale: "scale-[0.82] sm:scale-[1.25]",
+				bob: "14px",
+				op: .9
+			},
+			{
+				top: "37%",
+				dir: "right",
+				dur: "33s",
+				delay: "-24s",
+				scale: "scale-[0.66] sm:scale-[0.98]",
+				bob: "-18px",
+				op: .8
+			}
+		].map((t, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: t.top,
+				left: 0,
+				"--swim-dur": t.dur,
+				"--swim-bob": t.bob,
+				"--fish-opacity": String(t.op),
+				animationDelay: t.delay
+			},
+			className: `absolute select-none ${t.dir === "right" ? "animate-swim-right" : "animate-swim-left"}`,
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: `origin-center ${t.scale}`,
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(TurtleSvg, {
+					gradId: `turtle-grad-${i}`,
+					flipped: t.dir === "left"
+				})
+			})
+		}, `turtle-${i}`)),
+		[
+			{
+				top: "14%",
+				dir: "right",
+				dur: "26s",
+				delay: "-10s",
+				scale: "scale-[0.76] sm:scale-[1.15]",
+				bob: "-20px",
+				op: .84
+			},
+			{
+				top: "60%",
+				dir: "left",
+				dur: "28s",
+				delay: "-5s",
+				scale: "scale-[0.8] sm:scale-[1.24]",
+				bob: "22px",
+				op: .86
+			},
+			{
+				top: "33%",
+				dir: "left",
+				dur: "32s",
+				delay: "-22s",
+				scale: "scale-[0.68] sm:scale-[1.0]",
+				bob: "16px",
+				op: .78
+			}
+		].map((m, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: m.top,
+				left: 0,
+				"--swim-dur": m.dur,
+				"--swim-bob": m.bob,
+				"--fish-opacity": String(m.op),
+				animationDelay: m.delay
+			},
+			className: `absolute select-none ${m.dir === "right" ? "animate-swim-right" : "animate-swim-left"}`,
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: `origin-center ${m.scale}`,
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(MantaRaySvg, {
+					gradId: `manta-grad-${i}`,
+					flipped: m.dir === "left"
+				})
+			})
+		}, `manta-${i}`)),
+		[{
+			top: "18%",
+			dir: "right",
+			dur: "14s",
+			delay: "-3s",
+			scale: "scale-[0.78] sm:scale-[1.14]",
+			bob: "-10px",
+			op: .88
+		}, {
+			top: "56%",
+			dir: "left",
+			dur: "15.5s",
+			delay: "-9s",
+			scale: "scale-[0.76] sm:scale-[1.1]",
+			bob: "12px",
+			op: .86
+		}].map((s, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: s.top,
+				left: 0,
+				"--swim-dur": s.dur,
+				"--swim-bob": s.bob,
+				"--fish-opacity": String(s.op),
+				animationDelay: s.delay
+			},
+			className: `absolute select-none ${s.dir === "right" ? "animate-swim-right" : "animate-swim-left"}`,
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: `origin-center ${s.scale}`,
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(SwordfishSvg, {
+					gradId: `sword-grad-${i}`,
+					flipped: s.dir === "left"
+				})
+			})
+		}, `sword-${i}`)),
+		[
+			{
+				top: "28%",
+				dir: "left",
+				dur: "21s",
+				delay: "-6s",
+				scale: "scale-[0.82] sm:scale-[1.22]",
+				bob: "16px",
+				op: .88
+			},
+			{
+				top: "65%",
+				dir: "right",
+				dur: "19s",
+				delay: "-14s",
+				scale: "scale-[0.78] sm:scale-[1.15]",
+				bob: "-16px",
+				op: .86
+			},
+			{
+				top: "46%",
+				dir: "right",
+				dur: "23s",
+				delay: "-2s",
+				scale: "scale-[0.7] sm:scale-[1.05]",
+				bob: "-14px",
+				op: .84
+			}
+		].map((a, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: a.top,
+				left: 0,
+				"--swim-dur": a.dur,
+				"--swim-bob": a.bob,
+				"--fish-opacity": String(a.op),
+				animationDelay: a.delay
+			},
+			className: `absolute select-none ${a.dir === "right" ? "animate-swim-right" : "animate-swim-left"}`,
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: `origin-center ${a.scale}`,
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(AngelfishSvg, {
+					gradId: `angel-grad-${i}`,
+					flipped: a.dir === "left"
+				})
+			})
+		}, `angel-${i}`)),
+		[
+			{
+				top: "40%",
+				dir: "left",
+				dur: "24s",
+				delay: "-11s",
+				scale: "scale-[0.82] sm:scale-[1.18]",
+				bob: "18px",
+				op: .9
+			},
+			{
+				top: "72%",
+				dir: "right",
+				dur: "22s",
+				delay: "-4s",
+				scale: "scale-[0.78] sm:scale-[1.12]",
+				bob: "-16px",
+				op: .88
+			},
+			{
+				top: "12%",
+				dir: "right",
+				dur: "25s",
+				delay: "-17s",
+				scale: "scale-[0.72] sm:scale-[1.04]",
+				bob: "-14px",
+				op: .86
+			}
+		].map((p, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: p.top,
+				left: 0,
+				"--swim-dur": p.dur,
+				"--swim-bob": p.bob,
+				"--fish-opacity": String(p.op),
+				animationDelay: p.delay
+			},
+			className: `absolute select-none ${p.dir === "right" ? "animate-swim-right" : "animate-swim-left"}`,
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: `origin-center ${p.scale}`,
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(PufferfishSvg, {
+					gradId: `puffer-grad-${i}`,
+					flipped: p.dir === "left"
+				})
+			})
+		}, `puffer-${i}`)),
+		[
+			{
+				left: "5%",
+				tint: "pink",
+				dur: "19s",
+				delay: "-3s",
+				drift: "22px",
+				op: .85,
+				scale: "scale-[0.82] sm:scale-[1.05]"
+			},
+			{
+				left: "19%",
+				tint: "cyan",
+				dur: "23s",
+				delay: "-11s",
+				drift: "-18px",
+				op: .8,
+				scale: "scale-[0.7] sm:scale-[0.95]"
+			},
+			{
+				left: "34%",
+				tint: "violet",
+				dur: "21s",
+				delay: "-16s",
+				drift: "20px",
+				op: .72,
+				scale: "scale-[0.75] sm:scale-[1.0]"
+			},
+			{
+				left: "66%",
+				tint: "pink",
+				dur: "24s",
+				delay: "-7s",
+				drift: "-22px",
+				op: .76,
+				scale: "scale-[0.72] sm:scale-[0.96]"
+			},
+			{
+				left: "82%",
+				tint: "cyan",
+				dur: "18s",
+				delay: "-14s",
+				drift: "18px",
+				op: .86,
+				scale: "scale-[0.85] sm:scale-[1.12]"
+			},
+			{
+				left: "93%",
+				tint: "violet",
+				dur: "22s",
+				delay: "-2s",
+				drift: "-16px",
+				op: .82,
+				scale: "scale-[0.76] sm:scale-[1.04]"
+			}
+		].map((j, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: 0,
+				left: j.left,
+				"--creature-dur": j.dur,
+				"--drift-x": j.drift,
+				"--creature-opacity": String(j.op),
+				animationDelay: j.delay
+			},
+			className: "animate-jelly-float absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: j.scale,
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(JellyfishSvg, {
+					gradId: `jelly-grad-${i}`,
+					tint: j.tint
+				})
+			})
+		}, `jelly-${i}`)),
+		[
+			{
+				left: "12%",
+				dur: "26s",
+				delay: "-8s",
+				drift: "24px",
+				op: .86,
+				scale: "scale-[0.8] sm:scale-[1.08]"
+			},
+			{
+				left: "74%",
+				dur: "28s",
+				delay: "-19s",
+				drift: "-22px",
+				op: .84,
+				scale: "scale-[0.76] sm:scale-[1.02]"
+			},
+			{
+				left: "89%",
+				dur: "25s",
+				delay: "-3s",
+				drift: "-18px",
+				op: .82,
+				scale: "scale-[0.72] sm:scale-[0.96]"
+			}
+		].map((o, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: 0,
+				left: o.left,
+				"--creature-dur": o.dur,
+				"--drift-x": o.drift,
+				"--creature-opacity": String(o.op),
+				animationDelay: o.delay
+			},
+			className: "animate-jelly-float absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: o.scale,
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(OctopusSvg, { gradId: `octo-grad-${i}` })
+			})
+		}, `octo-${i}`)),
+		[
+			{
+				left: "4%",
+				top: "34%",
+				dur: "4.2s",
+				delay: "-1s",
+				flipped: false
+			},
+			{
+				left: "16%",
+				top: "66%",
+				dur: "5s",
+				delay: "-2.5s",
+				flipped: true
+			},
+			{
+				left: "84%",
+				top: "42%",
+				dur: "4.6s",
+				delay: "-0.8s",
+				flipped: true
+			},
+			{
+				left: "94%",
+				top: "70%",
+				dur: "5.2s",
+				delay: "-3.1s",
+				flipped: false
+			}
+		].map((h, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				left: h.left,
+				top: h.top,
+				"--creature-dur": h.dur,
+				animationDelay: h.delay
+			},
+			className: "animate-seahorse-bob absolute select-none opacity-85",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "scale-[0.72] sm:scale-100",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(SeahorseSvg, {
+					gradId: `seahorse-grad-${i}`,
+					flipped: h.flipped
+				})
+			})
+		}, `seahorse-${i}`)),
+		[
+			{
+				left: "6%",
+				bottom: "8px",
+				dur: "10s",
+				delay: "-1s",
+				x: "70px"
+			},
+			{
+				left: "46%",
+				bottom: "6px",
+				dur: "12s",
+				delay: "-5s",
+				x: "-64px"
+			},
+			{
+				left: "82%",
+				bottom: "8px",
+				dur: "9.5s",
+				delay: "-3s",
+				x: "-58px"
+			}
+		].map((c, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				left: c.left,
+				bottom: c.bottom,
+				"--creature-dur": c.dur,
+				"--scuttle-x": c.x,
+				animationDelay: c.delay
+			},
+			className: "animate-crab-scuttle absolute select-none opacity-90",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "scale-[0.76] sm:scale-100",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(CrabSvg, { gradId: `crab-grad-${i}` })
+			})
+		}, `crab-${i}`)),
+		[
+			{
+				left: "14%",
+				bottom: "18px",
+				color: "#fb923c",
+				dur: "6.5s",
+				delay: "-1s"
+			},
+			{
+				left: "34%",
+				bottom: "10px",
+				color: "#facc15",
+				dur: "7.2s",
+				delay: "-3s"
+			},
+			{
+				left: "64%",
+				bottom: "12px",
+				color: "#f472b6",
+				dur: "6.8s",
+				delay: "-2s"
+			},
+			{
+				left: "91%",
+				bottom: "20px",
+				color: "#fbbf24",
+				dur: "7.8s",
+				delay: "-4s"
+			}
+		].map((st, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				left: st.left,
+				bottom: st.bottom,
+				"--creature-dur": st.dur,
+				animationDelay: st.delay
+			},
+			className: "animate-star-sway absolute select-none opacity-85",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "scale-[0.72] sm:scale-100",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(StarfishSvg, { color: st.color })
+			})
+		}, `star-${i}`))
+	] });
+}
+// src/components/AmazonCreatures.tsx
+function ArapaimaSvg({ gradId, flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "228",
+		height: "78",
+		viewBox: "0 0 228 78",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 18px rgba(239,68,68,0.48)) drop-shadow(0 8px 18px rgba(0,0,0,0.42))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+				id: gradId,
+				x1: "210",
+				y1: "20",
+				x2: "26",
+				y2: "54",
+				gradientUnits: "userSpaceOnUse",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#94a3b8"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "48%",
+						stopColor: "#3f6212"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "82%",
+						stopColor: "#b91c1c"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#ef4444"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				className: "animate-fish-tail",
+				style: {
+					"--tail-dur": "0.78s",
+					transformBox: "view-box",
+					transformOrigin: "36px 40px"
+				},
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M42 28 C16 20 8 30 8 40 C8 50 16 60 42 52 Z",
+					fill: "#dc2626",
+					stroke: "#fca5a5",
+					strokeOpacity: "0.65",
+					strokeWidth: "1.4"
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M36 32 C22 28 16 34 16 40 C16 46 22 52 36 48",
+					stroke: "#fef08a",
+					strokeOpacity: "0.45",
+					strokeWidth: "1.5"
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M44 26 Q84 18 118 28 Z",
+				fill: "#b91c1c",
+				fillOpacity: "0.88",
+				stroke: "#fca5a5",
+				strokeOpacity: "0.5",
+				strokeWidth: "1"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M46 54 Q84 62 114 52 Z",
+				fill: "#b91c1c",
+				fillOpacity: "0.88",
+				stroke: "#fca5a5",
+				strokeOpacity: "0.5",
+				strokeWidth: "1"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M32 40 C48 20 156 16 216 34 C224 38 224 44 214 49 C158 64 48 60 32 40 Z",
+				fill: `url(#${gradId})`,
+				stroke: "#fecaca",
+				strokeOpacity: "0.5",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				fill: "#f87171",
+				fillOpacity: "0.65",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "58",
+						cy: "36",
+						r: "4"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "72",
+						cy: "40",
+						r: "4.2"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "86",
+						cy: "36",
+						r: "3.8"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "64",
+						cy: "46",
+						r: "3.6"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "78",
+						cy: "48",
+						r: "3.6"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "96",
+						cy: "44",
+						r: "3.2"
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M174 26 Q180 40 172 54",
+				stroke: "#e2e8f0",
+				strokeOpacity: "0.45",
+				strokeWidth: "2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M196 42 L220 38",
+				stroke: "#0f172a",
+				strokeWidth: "2",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "201",
+				cy: "34",
+				r: "3",
+				fill: "#fef08a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "202",
+				cy: "34",
+				r: "1.5",
+				fill: "#0f172a"
+			})
+		]
+	});
+}
+function PiranhaSvg({ gradId, flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "118",
+		height: "86",
+		viewBox: "0 0 118 86",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 14px rgba(249,115,22,0.58))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+				id: gradId,
+				x1: "94",
+				y1: "16",
+				x2: "32",
+				y2: "70",
+				gradientUnits: "userSpaceOnUse",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#94a3b8"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "48%",
+						stopColor: "#334155"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "76%",
+						stopColor: "#ea580c"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#dc2626"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsx("g", {
+				className: "animate-fish-tail",
+				style: {
+					"--tail-dur": "0.42s",
+					transformBox: "view-box",
+					transformOrigin: "28px 44px"
+				},
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M32 44 L8 22 Q16 44 8 66 Z",
+					fill: "#dc2626",
+					stroke: "#fed7aa",
+					strokeOpacity: "0.6",
+					strokeWidth: "1.2"
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M44 20 L62 6 L78 20 Z",
+				fill: "#475569",
+				stroke: "#cbd5e1",
+				strokeOpacity: "0.5",
+				strokeWidth: "1"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M44 68 L62 80 L76 66 Z",
+				fill: "#dc2626"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M26 44 C38 14 82 14 106 38 C110 46 106 58 96 64 C74 74 38 72 26 44 Z",
+				fill: `url(#${gradId})`,
+				stroke: "#fed7aa",
+				strokeOpacity: "0.55",
+				strokeWidth: "1.4"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "52",
+				cy: "36",
+				r: "1.8",
+				fill: "#fef08a",
+				fillOpacity: "0.7"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "62",
+				cy: "44",
+				r: "1.6",
+				fill: "#fef08a",
+				fillOpacity: "0.6"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "48",
+				cy: "48",
+				r: "1.5",
+				fill: "#e2e8f0",
+				fillOpacity: "0.6"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M84 52 L106 46",
+				stroke: "#0f172a",
+				strokeWidth: "3.2",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				fill: "#ffffff",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M88 50 L90 54 L92 49 Z" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M93 48 L95 53 L97 48 Z" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M98 47 L100 51 L102 46 Z" })
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "91",
+				cy: "35",
+				r: "4.2",
+				fill: "#f97316",
+				stroke: "#fef08a",
+				strokeWidth: "1"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "92.2",
+				cy: "35",
+				r: "2",
+				fill: "#0f172a"
+			})
+		]
+	});
+}
+function AnacondaSvg({ gradId, flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "236",
+		height: "74",
+		viewBox: "0 0 236 74",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 15px rgba(132,204,22,0.48))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+				id: gradId,
+				x1: "210",
+				y1: "36",
+				x2: "12",
+				y2: "36",
+				gradientUnits: "userSpaceOnUse",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#84cc16"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "50%",
+						stopColor: "#4d7c0f"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#14532d"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M8 42 Q36 16 66 40 T126 38 T186 38 L210 34",
+				stroke: `url(#${gradId})`,
+				strokeWidth: "16",
+				strokeLinecap: "round",
+				fill: "none"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M8 42 Q36 16 66 40 T126 38 T186 38 L210 34",
+				stroke: "#bef264",
+				strokeOpacity: "0.32",
+				strokeWidth: "4",
+				strokeLinecap: "round",
+				fill: "none"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				fill: "#0f172a",
+				fillOpacity: "0.62",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
+						cx: "40",
+						cy: "30",
+						rx: "5",
+						ry: "3.5"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
+						cx: "68",
+						cy: "40",
+						rx: "5.5",
+						ry: "3.8"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
+						cx: "96",
+						cy: "47",
+						rx: "5",
+						ry: "3.6"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
+						cx: "126",
+						cy: "38",
+						rx: "5.5",
+						ry: "3.8"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
+						cx: "156",
+						cy: "30",
+						rx: "5.5",
+						ry: "3.8"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
+						cx: "182",
+						cy: "38",
+						rx: "5",
+						ry: "3.6"
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M222 35 L234 34 L236 30 M234 34 L236 38",
+				stroke: "#ef4444",
+				strokeWidth: "1.8",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
+				cx: "212",
+				cy: "34",
+				rx: "14",
+				ry: "9",
+				fill: "#65a30d",
+				stroke: "#d9f99d",
+				strokeOpacity: "0.55",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "217",
+				cy: "30",
+				r: "2.6",
+				fill: "#facc15"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "217.5",
+				cy: "30",
+				r: "1.2",
+				fill: "#0f172a"
+			})
+		]
+	});
+}
+function CaimanSvg({ gradId, flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "232",
+		height: "66",
+		viewBox: "0 0 232 66",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 15px rgba(16,185,129,0.48))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+				id: gradId,
+				x1: "210",
+				y1: "24",
+				x2: "20",
+				y2: "46",
+				gradientUnits: "userSpaceOnUse",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#10b981"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "55%",
+						stopColor: "#047857"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#064e3b"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				className: "animate-fish-tail",
+				style: {
+					"--tail-dur": "0.95s",
+					transformBox: "view-box",
+					transformOrigin: "74px 36px"
+				},
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M76 30 L8 36 L76 46 Z",
+					fill: "#065f46",
+					stroke: "#6ee7b7",
+					strokeOpacity: "0.48",
+					strokeWidth: "1.2"
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M22 35 L28 28 L34 34 L42 26 L48 33 L56 24 L64 31",
+					stroke: "#34d399",
+					strokeOpacity: "0.65",
+					strokeWidth: "1.8",
+					strokeLinejoin: "round"
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M98 44 L86 58 L98 58 L108 46 Z",
+				fill: "#065f46"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M150 44 L140 58 L152 58 L160 46 Z",
+				fill: "#065f46"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M70 30 Q120 22 172 30 L226 36 Q228 42 220 44 L170 46 Q120 50 70 44 Z",
+				fill: `url(#${gradId})`,
+				stroke: "#a7f3d0",
+				strokeOpacity: "0.52",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M84 28 L92 22 L100 28 L108 21 L116 27 L126 21 L134 27 L144 22 L152 28",
+				stroke: "#6ee7b7",
+				strokeOpacity: "0.65",
+				strokeWidth: "1.8",
+				strokeLinejoin: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				fill: "#fef9c3",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M190 43 L192 46 L194 43 Z" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M202 43 L204 46 L206 43 Z" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M214 42 L216 45 L218 42 Z" })
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "176",
+				cy: "30",
+				r: "4",
+				fill: "#facc15",
+				stroke: "#064e3b",
+				strokeWidth: "1"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "177",
+				cy: "30",
+				r: "1.6",
+				fill: "#0f172a"
+			})
+		]
+	});
+}
+function PinkDolphinSvg({ gradId, flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "174",
+		height: "74",
+		viewBox: "0 0 174 74",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 16px rgba(244,114,182,0.6))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+				id: gradId,
+				x1: "158",
+				y1: "18",
+				x2: "26",
+				y2: "54",
+				gradientUnits: "userSpaceOnUse",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#fbcfe8"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "52%",
+						stopColor: "#f472b6"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#be185d"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsx("g", {
+				className: "animate-fish-tail",
+				style: {
+					"--tail-dur": "0.72s",
+					transformBox: "view-box",
+					transformOrigin: "34px 40px"
+				},
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M36 40 L8 20 Q18 34 15 41 Q18 48 10 60 L36 44 Z",
+					fill: "#ec4899",
+					stroke: "#fce7f3",
+					strokeOpacity: "0.65",
+					strokeWidth: "1.2"
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M74 28 Q88 18 102 27 Z",
+				fill: "#db2777"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M32 42 C58 14 114 14 142 32 L170 40 Q158 46 144 45 C114 56 62 56 32 44 Z",
+				fill: `url(#${gradId})`,
+				stroke: "#fce7f3",
+				strokeOpacity: "0.62",
+				strokeWidth: "1.3"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M116 44 L100 64 Q114 56 126 46 Z",
+				fill: "#db2777",
+				stroke: "#fbcfe8",
+				strokeOpacity: "0.55",
+				strokeWidth: "1.1"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "136",
+				cy: "34",
+				r: "2.6",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "136.8",
+				cy: "33.3",
+				r: "0.9",
+				fill: "#ffffff"
+			})
+		]
+	});
+}
+function ElectricEelSvg({ gradId, flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "196",
+		height: "62",
+		viewBox: "0 0 196 62",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 16px rgba(34,211,238,0.68))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+				id: gradId,
+				x1: "184",
+				y1: "30",
+				x2: "10",
+				y2: "30",
+				gradientUnits: "userSpaceOnUse",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "0%",
+						stopColor: "#fde047"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "35%",
+						stopColor: "#22d3ee"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+						offset: "100%",
+						stopColor: "#0e7490"
+					})
+				]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				stroke: "#fef08a",
+				strokeWidth: "2",
+				strokeLinecap: "round",
+				strokeLinejoin: "round",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M44 16 L52 8 L48 16 L58 10" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M108 46 L116 56 L112 48 L122 54" }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", { d: "M150 12 L158 4 L154 14 L164 8" })
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M10 34 Q36 16 66 34 T124 32 T178 32",
+				stroke: `url(#${gradId})`,
+				strokeWidth: "12",
+				strokeLinecap: "round",
+				fill: "none"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M10 34 Q36 16 66 34 T124 32 T178 32",
+				stroke: "#ecfeff",
+				strokeOpacity: "0.65",
+				strokeWidth: "2.5",
+				strokeLinecap: "round",
+				fill: "none"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "174",
+				cy: "29",
+				r: "2.2",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "174.6",
+				cy: "28.4",
+				r: "0.7",
+				fill: "#fef08a"
+			})
+		]
+	});
+}
+function MacawSvg({ flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "112",
+		height: "78",
+		viewBox: "0 0 112 78",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 14px rgba(251,191,36,0.52))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M42 42 L4 66 L14 54 Z",
+				fill: "#2563eb"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M44 40 L8 56 L22 44 Z",
+				fill: "#ef4444"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M44 38 Q56 6 88 12 Q74 28 66 38 Z",
+				fill: "#ef4444",
+				stroke: "#fde047",
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M56 26 Q66 14 82 16 Q72 24 66 30 Z",
+				fill: "#2563eb"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M52 32 Q62 22 76 24",
+				stroke: "#facc15",
+				strokeWidth: "2.6",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M40 38 Q62 30 88 38 Q74 52 44 48 Z",
+				fill: "#dc2626"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M84 36 Q102 36 102 46 Q94 44 86 42 Z",
+				fill: "#fef3c7",
+				stroke: "#0f172a",
+				strokeWidth: "1"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "84",
+				cy: "36",
+				r: "2.2",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "84.6",
+				cy: "35.4",
+				r: "0.7",
+				fill: "#ffffff"
+			})
+		]
+	});
+}
+function ToucanSvg({ flipped }) {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "98",
+		height: "66",
+		viewBox: "0 0 98 66",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: "drop-shadow(0 0 12px rgba(251,146,60,0.55))",
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M36 36 L6 46 L14 34 Z",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M34 32 Q46 10 68 18 Q56 28 50 36 Z",
+				fill: "#1e293b",
+				stroke: "#60a5fa",
+				strokeOpacity: "0.45",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
+				cx: "48",
+				cy: "34",
+				rx: "18",
+				ry: "12",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M56 26 Q66 32 58 42 Q50 38 56 26 Z",
+				fill: "#fde047"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M62 24 C78 20 94 26 94 34 C82 34 72 34 62 34 Z",
+				fill: "#fb923c",
+				stroke: "#fef08a",
+				strokeOpacity: "0.6",
+				strokeWidth: "1"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M84 26 C89 27 93 30 94 34 L86 33 Z",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "58",
+				cy: "27",
+				r: "2.6",
+				fill: "#38bdf8"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "58.6",
+				cy: "27",
+				r: "1.3",
+				fill: "#0f172a"
+			})
+		]
+	});
+}
+function PoisonDartFrogSvg({ tint }) {
+	const palette = tint === "blue" ? {
+		body: "#0284c7",
+		spot: "#0f172a",
+		glow: "rgba(56,189,248,0.65)"
+	} : tint === "gold" ? {
+		body: "#facc15",
+		spot: "#0f172a",
+		glow: "rgba(250,204,21,0.65)"
+	} : {
+		body: "#10b981",
+		spot: "#064e3b",
+		glow: "rgba(16,185,129,0.65)"
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "62",
+		height: "44",
+		viewBox: "0 0 62 44",
+		fill: "none",
+		className: "overflow-visible",
+		style: { filter: `drop-shadow(0 0 12px ${palette.glow})` },
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M18 30 Q6 36 12 40 L24 38",
+				stroke: palette.body,
+				strokeWidth: "5",
+				strokeLinecap: "round",
+				fill: "none"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M44 30 Q56 36 50 40 L38 38",
+				stroke: palette.body,
+				strokeWidth: "5",
+				strokeLinecap: "round",
+				fill: "none"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
+				cx: "31",
+				cy: "26",
+				rx: "18",
+				ry: "12",
+				fill: palette.body,
+				stroke: "#ffffff",
+				strokeOpacity: "0.45",
+				strokeWidth: "1"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "24",
+				cy: "24",
+				r: "2.6",
+				fill: palette.spot
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "34",
+				cy: "22",
+				r: "2.2",
+				fill: palette.spot
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "31",
+				cy: "30",
+				r: "2.8",
+				fill: palette.spot
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "23",
+				cy: "14",
+				r: "5",
+				fill: palette.body
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "39",
+				cy: "14",
+				r: "5",
+				fill: palette.body
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "23",
+				cy: "14",
+				r: "2.4",
+				fill: "#0f172a"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "39",
+				cy: "14",
+				r: "2.4",
+				fill: "#0f172a"
+			})
+		]
+	});
+}
+function AmazonCreaturesLayer() {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "34%",
+				left: 0,
+				"--sail-dur": "34s",
+				"--vessel-opacity": "0.9",
+				animationDelay: "-6s"
+			},
+			className: "animate-sail-right absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-left scale-[0.82] sm:scale-[1.28]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(ArapaimaSvg, {
+					gradId: "arapaima-grad-1",
+					flipped: false
+				})
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "76%",
+				left: 0,
+				"--sail-dur": "40s",
+				"--vessel-opacity": "0.86",
+				animationDelay: "-22s"
+			},
+			className: "animate-sail-left absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-left scale-[0.76] sm:scale-[1.18]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(ArapaimaSvg, {
+					gradId: "arapaima-grad-2",
+					flipped: true
+				})
+			})
+		}),
+		[
+			{
+				top: "23%",
+				dir: "right",
+				dur: "16s",
+				delay: "-2s",
+				scale: "scale-[0.86] sm:scale-[1.25]",
+				bob: "-16px",
+				op: .92
+			},
+			{
+				top: "58%",
+				dir: "left",
+				dur: "17.5s",
+				delay: "-9s",
+				scale: "scale-[0.82] sm:scale-[1.18]",
+				bob: "18px",
+				op: .9
+			},
+			{
+				top: "69%",
+				dir: "right",
+				dur: "15s",
+				delay: "-12s",
+				scale: "scale-[0.8] sm:scale-[1.15]",
+				bob: "-14px",
+				op: .9
+			},
+			{
+				top: "45%",
+				dir: "right",
+				dur: "18.5s",
+				delay: "-5s",
+				scale: "scale-[0.84] sm:scale-[1.22]",
+				bob: "-18px",
+				op: .88
+			}
+		].map((p, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: p.top,
+				left: 0,
+				"--swim-dur": p.dur,
+				"--swim-bob": p.bob,
+				"--fish-opacity": String(p.op),
+				animationDelay: p.delay
+			},
+			className: `absolute select-none ${p.dir === "right" ? "animate-swim-right" : "animate-swim-left"}`,
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: `origin-center ${p.scale}`,
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(PiranhaSvg, {
+					gradId: `piranha-grad-${i}`,
+					flipped: p.dir === "left"
+				})
+			})
+		}, `piranha-${i}`)),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "50%",
+				left: 0,
+				"--swim-dur": "30s",
+				"--swim-bob": "16px",
+				"--fish-opacity": "0.88",
+				animationDelay: "-11s"
+			},
+			className: "animate-swim-left absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-center scale-[0.78] sm:scale-[1.2]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(AnacondaSvg, {
+					gradId: "anaconda-grad-1",
+					flipped: true
+				})
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "88%",
+				left: 0,
+				"--swim-dur": "34s",
+				"--swim-bob": "-10px",
+				"--fish-opacity": "0.86",
+				animationDelay: "-25s"
+			},
+			className: "animate-swim-right absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-center scale-[0.74] sm:scale-[1.12]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(AnacondaSvg, {
+					gradId: "anaconda-grad-2",
+					flipped: false
+				})
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "14%",
+				left: 0,
+				"--sail-dur": "44s",
+				"--vessel-opacity": "0.86",
+				animationDelay: "-17s"
+			},
+			className: "animate-sail-left absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-left scale-[0.76] sm:scale-[1.2]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(CaimanSvg, {
+					gradId: "caiman-grad-1",
+					flipped: true
+				})
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "84%",
+				left: 0,
+				"--sail-dur": "38s",
+				"--vessel-opacity": "0.88",
+				animationDelay: "-4s"
+			},
+			className: "animate-sail-right absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-left scale-[0.8] sm:scale-[1.24]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(CaimanSvg, {
+					gradId: "caiman-grad-2",
+					flipped: false
+				})
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "38%",
+				left: 0,
+				"--swim-dur": "23s",
+				"--swim-bob": "24px",
+				"--fish-opacity": "0.9",
+				animationDelay: "-7s"
+			},
+			className: "animate-swim-left absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-center scale-[0.82] sm:scale-[1.22]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(PinkDolphinSvg, {
+					gradId: "boto-grad-1",
+					flipped: true
+				})
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "62%",
+				left: 0,
+				"--swim-dur": "25s",
+				"--swim-bob": "-22px",
+				"--fish-opacity": "0.88",
+				animationDelay: "-18s"
+			},
+			className: "animate-swim-right absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-center scale-[0.78] sm:scale-[1.16]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(PinkDolphinSvg, {
+					gradId: "boto-grad-2",
+					flipped: false
+				})
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "26%",
+				left: 0,
+				"--swim-dur": "22s",
+				"--swim-bob": "-18px",
+				"--fish-opacity": "0.9",
+				animationDelay: "-14s"
+			},
+			className: "animate-swim-right absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-center scale-[0.8] sm:scale-[1.18]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(ElectricEelSvg, {
+					gradId: "eel-grad-1",
+					flipped: false
+				})
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "72%",
+				left: 0,
+				"--swim-dur": "24s",
+				"--swim-bob": "16px",
+				"--fish-opacity": "0.86",
+				animationDelay: "-3s"
+			},
+			className: "animate-swim-left absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-center scale-[0.76] sm:scale-[1.12]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(ElectricEelSvg, {
+					gradId: "eel-grad-2",
+					flipped: true
+				})
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "4%",
+				left: 0,
+				"--swim-dur": "19s",
+				"--swim-bob": "-18px",
+				"--fish-opacity": "0.9",
+				animationDelay: "-6s"
+			},
+			className: "animate-swim-right absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-center scale-[0.78] sm:scale-[1.1]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(MacawSvg, { flipped: false })
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "9%",
+				left: 0,
+				"--swim-dur": "22s",
+				"--swim-bob": "14px",
+				"--fish-opacity": "0.86",
+				animationDelay: "-15s"
+			},
+			className: "animate-swim-left absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-center scale-[0.74] sm:scale-[1.04]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(MacawSvg, { flipped: true })
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "2%",
+				left: 0,
+				"--swim-dur": "21s",
+				"--swim-bob": "12px",
+				"--fish-opacity": "0.88",
+				animationDelay: "-11s"
+			},
+			className: "animate-swim-left absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-center scale-[0.76] sm:scale-[1.06]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(ToucanSvg, { flipped: true })
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "7%",
+				left: 0,
+				"--swim-dur": "24s",
+				"--swim-bob": "-14px",
+				"--fish-opacity": "0.84",
+				animationDelay: "-2s"
+			},
+			className: "animate-swim-right absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-center scale-[0.74] sm:scale-[1.02]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(ToucanSvg, { flipped: false })
+			})
+		}),
+		[
+			{
+				left: "22%",
+				bottom: "12px",
+				tint: "blue",
+				dur: "4.4s",
+				delay: "-1s"
+			},
+			{
+				left: "58%",
+				bottom: "14px",
+				tint: "gold",
+				dur: "5.1s",
+				delay: "-2.6s"
+			},
+			{
+				left: "76%",
+				bottom: "10px",
+				tint: "emerald",
+				dur: "4.8s",
+				delay: "-0.5s"
+			}
+		].map((f, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				left: f.left,
+				bottom: f.bottom,
+				"--creature-dur": f.dur,
+				animationDelay: f.delay
+			},
+			className: "animate-seahorse-bob absolute select-none opacity-92",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "scale-[0.82] sm:scale-105",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(PoisonDartFrogSvg, { tint: f.tint })
+			})
+		}, `frog-${i}`))
+	] });
+}
+// src/components/ScubaDivers.tsx
+var DIVER_PALETTES = {
+	cyan: {
+		suit: "#0f172a",
+		trim: "#38bdf8",
+		tank: "#facc15",
+		beam: "rgba(186,230,253,0.38)",
+		glow: "drop-shadow(0 0 14px rgba(56,189,248,0.52))"
+	},
+	gold: {
+		suit: "#1e293b",
+		trim: "#fbbf24",
+		tank: "#38bdf8",
+		beam: "rgba(254,240,138,0.38)",
+		glow: "drop-shadow(0 0 14px rgba(251,191,36,0.5))"
+	},
+	emerald: {
+		suit: "#0f172a",
+		trim: "#34d399",
+		tank: "#fb923c",
+		beam: "rgba(167,243,208,0.38)",
+		glow: "drop-shadow(0 0 14px rgba(52,211,153,0.5))"
+	}
+};
+function ScubaDiverSvg({ variant, gradPrefix, flipped }) {
+	const palette = DIVER_PALETTES[variant];
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		width: "178",
+		height: "78",
+		viewBox: "0 0 178 78",
+		fill: "none",
+		className: "overflow-visible",
+		style: {
+			filter: palette.glow,
+			transform: flipped ? "scaleX(-1)" : void 0
+		},
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+				id: `${gradPrefix}-beam`,
+				x1: "126",
+				y1: "42",
+				x2: "176",
+				y2: "42",
+				gradientUnits: "userSpaceOnUse",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+					offset: "0%",
+					stopColor: palette.beam
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+					offset: "100%",
+					stopColor: "rgba(255,255,255,0)"
+				})]
+			}) }),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M126 42 L176 22 L176 62 Z",
+				fill: `url(#${gradPrefix}-beam)`
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				fill: "#e0f2fe",
+				fillOpacity: "0.72",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "108",
+						cy: "22",
+						r: "2.2"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "103",
+						cy: "14",
+						r: "3"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "111",
+						cy: "7",
+						r: "2"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "100",
+						cy: "4",
+						r: "1.4"
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+				className: "animate-fish-tail",
+				style: {
+					"--tail-dur": "0.88s",
+					transformBox: "view-box",
+					transformOrigin: "42px 44px"
+				},
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M44 38 L22 33 L8 28 L10 37 L22 40 L44 43 Z",
+					fill: palette.suit,
+					stroke: palette.trim,
+					strokeWidth: "1.2"
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M44 46 L22 50 L6 54 L9 61 L24 55 L44 50 Z",
+					fill: palette.suit,
+					stroke: palette.trim,
+					strokeWidth: "1.2"
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+				x: "52",
+				y: "18",
+				width: "38",
+				height: "14",
+				rx: "7",
+				fill: palette.tank,
+				stroke: "#ffffff",
+				strokeOpacity: "0.45",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+				x: "86",
+				y: "21",
+				width: "6",
+				height: "8",
+				rx: "2",
+				fill: "#94a3b8"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M90 25 Q102 24 106 34",
+				stroke: "#cbd5e1",
+				strokeWidth: "2",
+				fill: "none",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M42 38 C56 30 82 28 96 36 L94 50 C78 52 56 50 42 46 Z",
+				fill: palette.suit,
+				stroke: palette.trim,
+				strokeWidth: "1.5"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M50 41 H88",
+				stroke: palette.trim,
+				strokeWidth: "2.8",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: "60",
+				y1: "30",
+				x2: "60",
+				y2: "50",
+				stroke: "#475569",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: "78",
+				y1: "30",
+				x2: "78",
+				y2: "50",
+				stroke: "#475569",
+				strokeWidth: "2.4"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "106",
+				cy: "36",
+				r: "11",
+				fill: palette.suit,
+				stroke: palette.trim,
+				strokeWidth: "1.3"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+				x: "108",
+				y: "30",
+				width: "9",
+				height: "8",
+				rx: "3",
+				fill: "#7dd3fc",
+				fillOpacity: "0.9",
+				stroke: "#ffffff",
+				strokeWidth: "1.2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "111.5",
+				cy: "32.5",
+				r: "1.4",
+				fill: "#ffffff",
+				fillOpacity: "0.85"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+				x: "111",
+				y: "40",
+				width: "6",
+				height: "4",
+				rx: "1.5",
+				fill: palette.tank
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M92 42 L116 46 L124 44",
+				stroke: palette.suit,
+				strokeWidth: "7",
+				strokeLinecap: "round",
+				strokeLinejoin: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M92 42 L116 46",
+				stroke: palette.trim,
+				strokeWidth: "1.8",
+				strokeLinecap: "round"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+				x: "118",
+				y: "40",
+				width: "10",
+				height: "5",
+				rx: "1.5",
+				fill: "#e2e8f0"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: "128",
+				cy: "42.5",
+				r: "2.2",
+				fill: "#fef08a"
+			})
+		]
+	});
+}
+function ScubaDiversLayer() {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "26%",
+				left: 0,
+				"--swim-dur": "28s",
+				"--swim-bob": "-20px",
+				"--fish-opacity": "0.92",
+				animationDelay: "-5s"
+			},
+			className: "animate-swim-right absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-center scale-[0.82] sm:scale-[1.14]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(ScubaDiverSvg, {
+					variant: "cyan",
+					gradPrefix: "diver-cyan",
+					flipped: false
+				})
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "55%",
+				left: 0,
+				"--swim-dur": "32s",
+				"--swim-bob": "22px",
+				"--fish-opacity": "0.9",
+				animationDelay: "-17s"
+			},
+			className: "animate-swim-left absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-center scale-[0.8] sm:scale-[1.1]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(ScubaDiverSvg, {
+					variant: "gold",
+					gradPrefix: "diver-gold",
+					flipped: true
+				})
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			style: {
+				top: "78%",
+				left: 0,
+				"--swim-dur": "30s",
+				"--swim-bob": "-18px",
+				"--fish-opacity": "0.88",
+				animationDelay: "-11s"
+			},
+			className: "animate-swim-right absolute select-none",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "origin-center scale-[0.76] sm:scale-[1.06]",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(ScubaDiverSvg, {
+					variant: "emerald",
+					gradPrefix: "diver-emerald",
+					flipped: false
+				})
+			})
+		})
+	] });
+}
+// src/components/FloatingBackground.tsx
 var SCATTER_TILES = [
 	{
 		left: "2%",
@@ -12055,290 +14880,620 @@ var SCATTER_PILLS = [
 ];
 var FISH_SCHOOL = [
 	{
-		top: "4%",
+		top: "6%",
 		dir: "right",
 		variant: "gold",
-		scale: .92,
-		duration: "16s",
-		delay: "-2s",
-		bob: "-14px",
-		tailDur: "0.48s",
-		opacity: .85
+		scale: 2.75,
+		duration: "24s",
+		delay: "-3s",
+		bob: "-22px",
+		tailDur: "0.68s",
+		opacity: .92
 	},
 	{
-		top: "8%",
+		top: "16%",
+		dir: "left",
+		variant: "koi",
+		scale: 2.85,
+		duration: "28s",
+		delay: "-14s",
+		bob: "24px",
+		tailDur: "0.72s",
+		opacity: .92
+	},
+	{
+		top: "29%",
+		dir: "right",
+		variant: "ruby",
+		scale: 2.6,
+		duration: "25s",
+		delay: "-8s",
+		bob: "-20px",
+		tailDur: "0.66s",
+		opacity: .9
+	},
+	{
+		top: "42%",
 		dir: "left",
 		variant: "cyan",
-		scale: .76,
-		duration: "19s",
-		delay: "-11s",
-		bob: "16px",
-		tailDur: "0.52s",
-		opacity: .78
+		scale: 2.8,
+		duration: "27s",
+		delay: "-19s",
+		bob: "26px",
+		tailDur: "0.74s",
+		opacity: .9
 	},
 	{
-		top: "11%",
+		top: "54%",
 		dir: "right",
-		variant: "koi",
-		scale: 1.08,
-		duration: "21s",
-		delay: "-6s",
+		variant: "coral",
+		scale: 2.55,
+		duration: "22s",
+		delay: "-5s",
 		bob: "-18px",
 		tailDur: "0.62s",
-		opacity: .82
+		opacity: .9
 	},
 	{
-		top: "15%",
-		dir: "left",
-		variant: "violet",
-		scale: .68,
-		duration: "14.5s",
-		delay: "-9s",
-		bob: "12px",
-		tailDur: "0.44s",
-		opacity: .72
-	},
-	{
-		top: "19%",
-		dir: "right",
-		variant: "emerald",
-		scale: .86,
-		duration: "17.5s",
-		delay: "-14s",
-		bob: "-16px",
-		tailDur: "0.55s",
-		opacity: .8
-	},
-	{
-		top: "23%",
+		top: "66%",
 		dir: "left",
 		variant: "gold",
-		scale: 1.15,
-		duration: "22s",
-		delay: "-4s",
-		bob: "20px",
-		tailDur: "0.65s",
-		opacity: .88
-	},
-	{
-		top: "27%",
-		dir: "right",
-		variant: "cyan",
-		scale: .64,
-		duration: "13.5s",
-		delay: "-8s",
-		bob: "-12px",
-		tailDur: "0.4s",
-		opacity: .75
-	},
-	{
-		top: "31%",
-		dir: "left",
-		variant: "koi",
-		scale: .95,
-		duration: "18.5s",
-		delay: "-15s",
-		bob: "15px",
-		tailDur: "0.54s",
-		opacity: .82
-	},
-	{
-		top: "35%",
-		dir: "right",
-		variant: "gold",
-		scale: .78,
-		duration: "15.5s",
-		delay: "-1s",
-		bob: "-14px",
-		tailDur: "0.46s",
-		opacity: .84
-	},
-	{
-		top: "39%",
-		dir: "left",
-		variant: "emerald",
-		scale: .88,
-		duration: "20s",
+		scale: 2.85,
+		duration: "29s",
 		delay: "-12s",
-		bob: "18px",
-		tailDur: "0.58s",
-		opacity: .76
+		bob: "22px",
+		tailDur: "0.76s",
+		opacity: .92
 	},
 	{
-		top: "43%",
+		top: "76%",
 		dir: "right",
-		variant: "violet",
-		scale: .74,
-		duration: "16.5s",
-		delay: "-7s",
-		bob: "-15px",
-		tailDur: "0.49s",
-		opacity: .72
-	},
-	{
-		top: "47%",
-		dir: "left",
-		variant: "cyan",
-		scale: 1.05,
-		duration: "19.5s",
-		delay: "-16s",
-		bob: "14px",
-		tailDur: "0.56s",
-		opacity: .82
-	},
-	{
-		top: "51%",
-		dir: "right",
-		variant: "koi",
-		scale: .82,
-		duration: "15s",
-		delay: "-10s",
-		bob: "-18px",
-		tailDur: "0.45s",
-		opacity: .86
-	},
-	{
-		top: "55%",
-		dir: "left",
-		variant: "gold",
-		scale: .7,
-		duration: "14s",
-		delay: "-3s",
-		bob: "12px",
-		tailDur: "0.42s",
-		opacity: .84
-	},
-	{
-		top: "59%",
-		dir: "right",
-		variant: "cyan",
-		scale: 1.12,
-		duration: "23s",
+		variant: "emerald",
+		scale: 2.6,
+		duration: "24.5s",
 		delay: "-17s",
 		bob: "-20px",
 		tailDur: "0.64s",
-		opacity: .78
+		opacity: .9
 	},
 	{
-		top: "63%",
+		top: "86%",
 		dir: "left",
 		variant: "violet",
-		scale: .9,
-		duration: "17s",
-		delay: "-5s",
-		bob: "16px",
-		tailDur: "0.52s",
-		opacity: .74
-	},
-	{
-		top: "67%",
-		dir: "right",
-		variant: "emerald",
-		scale: .72,
-		duration: "13.8s",
-		delay: "-11.5s",
-		bob: "-13px",
-		tailDur: "0.43s",
-		opacity: .78
-	},
-	{
-		top: "71%",
-		dir: "left",
-		variant: "koi",
-		scale: 1.18,
-		duration: "24s",
-		delay: "-8.5s",
+		scale: 2.7,
+		duration: "26s",
+		delay: "-2s",
 		bob: "20px",
-		tailDur: "0.68s",
+		tailDur: "0.7s",
 		opacity: .88
 	},
 	{
-		top: "75%",
+		top: "22%",
+		dir: "right",
+		variant: "koi",
+		scale: 2.45,
+		duration: "21.5s",
+		delay: "-11s",
+		bob: "-18px",
+		tailDur: "0.6s",
+		opacity: .9
+	},
+	{
+		top: "36%",
+		dir: "left",
+		variant: "ruby",
+		scale: 2.75,
+		duration: "26.5s",
+		delay: "-6s",
+		bob: "22px",
+		tailDur: "0.72s",
+		opacity: .92
+	},
+	{
+		top: "48%",
 		dir: "right",
 		variant: "gold",
-		scale: .96,
-		duration: "17.2s",
-		delay: "-13s",
-		bob: "-16px",
-		tailDur: "0.5s",
-		opacity: .86
+		scale: 2.5,
+		duration: "23s",
+		delay: "-20s",
+		bob: "-22px",
+		tailDur: "0.62s",
+		opacity: .9
 	},
 	{
-		top: "79%",
+		top: "61%",
 		dir: "left",
-		variant: "cyan",
-		scale: .74,
-		duration: "15.2s",
-		delay: "-2.5s",
-		bob: "14px",
-		tailDur: "0.44s",
-		opacity: .8
+		variant: "coral",
+		scale: 2.65,
+		duration: "25.5s",
+		delay: "-9s",
+		bob: "20px",
+		tailDur: "0.68s",
+		opacity: .92
 	},
 	{
-		top: "83%",
+		top: "71%",
 		dir: "right",
-		variant: "violet",
-		scale: .84,
-		duration: "18.8s",
-		delay: "-14.5s",
-		bob: "-14px",
-		tailDur: "0.54s",
-		opacity: .75
+		variant: "cyan",
+		scale: 2.75,
+		duration: "27.5s",
+		delay: "-15s",
+		bob: "-24px",
+		tailDur: "0.74s",
+		opacity: .9
 	},
 	{
-		top: "87%",
+		top: "81%",
+		dir: "left",
+		variant: "koi",
+		scale: 2.55,
+		duration: "24s",
+		delay: "-22s",
+		bob: "18px",
+		tailDur: "0.66s",
+		opacity: .9
+	},
+	{
+		top: "12%",
 		dir: "left",
 		variant: "emerald",
-		scale: 1.02,
-		duration: "21.5s",
-		delay: "-6.5s",
-		bob: "16px",
+		scale: 2.4,
+		duration: "22.5s",
+		delay: "-7s",
+		bob: "18px",
 		tailDur: "0.6s",
-		opacity: .82
+		opacity: .88
 	},
 	{
 		top: "90%",
 		dir: "right",
+		variant: "ruby",
+		scale: 2.48,
+		duration: "23.5s",
+		delay: "-13s",
+		bob: "-16px",
+		tailDur: "0.64s",
+		opacity: .9
+	},
+	{
+		top: "3%",
+		dir: "left",
+		variant: "coral",
+		scale: 2.35,
+		duration: "21s",
+		delay: "-16s",
+		bob: "16px",
+		tailDur: "0.58s",
+		opacity: .88
+	},
+	{
+		top: "58%",
+		dir: "right",
+		variant: "violet",
+		scale: 2.4,
+		duration: "22.8s",
+		delay: "-4s",
+		bob: "-20px",
+		tailDur: "0.62s",
+		opacity: .86
+	},
+	{
+		top: "5%",
+		dir: "right",
+		variant: "cyan",
+		scale: 2.1,
+		duration: "18.5s",
+		delay: "-9s",
+		bob: "-16px",
+		tailDur: "0.54s",
+		opacity: .88
+	},
+	{
+		top: "10%",
+		dir: "left",
 		variant: "gold",
-		scale: .88,
-		duration: "16.2s",
-		delay: "-10.5s",
-		bob: "-12px",
+		scale: 2.2,
+		duration: "20s",
+		delay: "-2s",
+		bob: "18px",
+		tailDur: "0.58s",
+		opacity: .9
+	},
+	{
+		top: "14%",
+		dir: "right",
+		variant: "violet",
+		scale: 2,
+		duration: "17.5s",
+		delay: "-12s",
+		bob: "-14px",
+		tailDur: "0.52s",
+		opacity: .85
+	},
+	{
+		top: "19%",
+		dir: "left",
+		variant: "emerald",
+		scale: 2.28,
+		duration: "21s",
+		delay: "-6s",
+		bob: "18px",
+		tailDur: "0.6s",
+		opacity: .88
+	},
+	{
+		top: "24%",
+		dir: "right",
+		variant: "gold",
+		scale: 2.08,
+		duration: "18s",
+		delay: "-15s",
+		bob: "-16px",
+		tailDur: "0.54s",
+		opacity: .9
+	},
+	{
+		top: "28%",
+		dir: "left",
+		variant: "coral",
+		scale: 2.24,
+		duration: "20.5s",
+		delay: "-4s",
+		bob: "16px",
+		tailDur: "0.56s",
+		opacity: .88
+	},
+	{
+		top: "33%",
+		dir: "right",
+		variant: "koi",
+		scale: 2.15,
+		duration: "19s",
+		delay: "-10s",
+		bob: "-18px",
+		tailDur: "0.55s",
+		opacity: .88
+	},
+	{
+		top: "38%",
+		dir: "left",
+		variant: "cyan",
+		scale: 2.02,
+		duration: "17.2s",
+		delay: "-18s",
+		bob: "15px",
+		tailDur: "0.5s",
+		opacity: .86
+	},
+	{
+		top: "44%",
+		dir: "right",
+		variant: "emerald",
+		scale: 2.22,
+		duration: "19.8s",
+		delay: "-7.5s",
+		bob: "-16px",
+		tailDur: "0.56s",
+		opacity: .88
+	},
+	{
+		top: "49%",
+		dir: "left",
+		variant: "ruby",
+		scale: 2.3,
+		duration: "21.8s",
+		delay: "-13.5s",
+		bob: "18px",
+		tailDur: "0.58s",
+		opacity: .9
+	},
+	{
+		top: "53%",
+		dir: "right",
+		variant: "gold",
+		scale: 1.98,
+		duration: "16.5s",
+		delay: "-1.5s",
+		bob: "-14px",
+		tailDur: "0.5s",
+		opacity: .88
+	},
+	{
+		top: "57%",
+		dir: "left",
+		variant: "koi",
+		scale: 2.18,
+		duration: "19.5s",
+		delay: "-11.2s",
+		bob: "16px",
+		tailDur: "0.56s",
+		opacity: .9
+	},
+	{
+		top: "63%",
+		dir: "right",
+		variant: "ruby",
+		scale: 2.1,
+		duration: "18.2s",
+		delay: "-6.5s",
+		bob: "-15px",
+		tailDur: "0.52s",
+		opacity: .88
+	},
+	{
+		top: "68%",
+		dir: "left",
+		variant: "violet",
+		scale: 1.95,
+		duration: "16.8s",
+		delay: "-14.8s",
+		bob: "14px",
 		tailDur: "0.48s",
+		opacity: .84
+	},
+	{
+		top: "73%",
+		dir: "right",
+		variant: "coral",
+		scale: 2.26,
+		duration: "20.8s",
+		delay: "-3.2s",
+		bob: "-18px",
+		tailDur: "0.58s",
+		opacity: .9
+	},
+	{
+		top: "78%",
+		dir: "left",
+		variant: "emerald",
+		scale: 2.12,
+		duration: "18.6s",
+		delay: "-16.2s",
+		bob: "16px",
+		tailDur: "0.54s",
+		opacity: .86
+	},
+	{
+		top: "83%",
+		dir: "right",
+		variant: "gold",
+		scale: 2.22,
+		duration: "20.2s",
+		delay: "-8.4s",
+		bob: "-16px",
+		tailDur: "0.56s",
+		opacity: .92
+	},
+	{
+		top: "88%",
+		dir: "left",
+		variant: "cyan",
+		scale: 2.06,
+		duration: "17.8s",
+		delay: "-19.5s",
+		bob: "14px",
+		tailDur: "0.52s",
+		opacity: .88
+	},
+	{
+		top: "92%",
+		dir: "right",
+		variant: "koi",
+		scale: 2.16,
+		duration: "19.2s",
+		delay: "-5.8s",
+		bob: "-14px",
+		tailDur: "0.55s",
+		opacity: .88
+	},
+	{
+		top: "31%",
+		dir: "right",
+		variant: "coral",
+		scale: 1.92,
+		duration: "16.4s",
+		delay: "-12.2s",
+		bob: "-13px",
+		tailDur: "0.49s",
+		opacity: .86
+	},
+	{
+		top: "60%",
+		dir: "left",
+		variant: "gold",
+		scale: 2.05,
+		duration: "17.9s",
+		delay: "-2.8s",
+		bob: "15px",
+		tailDur: "0.52s",
 		opacity: .88
 	},
 	{
 		top: "17%",
 		dir: "right",
-		variant: "koi",
-		scale: .62,
-		duration: "13s",
-		delay: "-4.2s",
-		bob: "-10px",
-		tailDur: "0.38s",
-		opacity: .7
+		variant: "ruby",
+		scale: 1.9,
+		duration: "15.8s",
+		delay: "-17.5s",
+		bob: "-14px",
+		tailDur: "0.48s",
+		opacity: .86
 	},
 	{
-		top: "53%",
+		top: "8%",
 		dir: "left",
-		variant: "gold",
-		scale: .65,
-		duration: "13.4s",
-		delay: "-12.8s",
-		bob: "11px",
-		tailDur: "0.4s",
-		opacity: .78
+		variant: "cyan",
+		scale: 1.72,
+		duration: "15.5s",
+		delay: "-11s",
+		bob: "14px",
+		tailDur: "0.46s",
+		opacity: .84
 	},
 	{
-		top: "77%",
+		top: "15%",
+		dir: "left",
+		variant: "violet",
+		scale: 1.65,
+		duration: "15s",
+		delay: "-5s",
+		bob: "12px",
+		tailDur: "0.44s",
+		opacity: .82
+	},
+	{
+		top: "21%",
+		dir: "right",
+		variant: "emerald",
+		scale: 1.82,
+		duration: "16.5s",
+		delay: "-14s",
+		bob: "-14px",
+		tailDur: "0.48s",
+		opacity: .85
+	},
+	{
+		top: "26%",
 		dir: "right",
 		variant: "cyan",
-		scale: .68,
-		duration: "14.2s",
-		delay: "-6.2s",
+		scale: 1.68,
+		duration: "14.5s",
+		delay: "-8s",
 		bob: "-12px",
 		tailDur: "0.42s",
 		opacity: .82
+	},
+	{
+		top: "34%",
+		dir: "right",
+		variant: "gold",
+		scale: 1.88,
+		duration: "16.2s",
+		delay: "-1s",
+		bob: "-14px",
+		tailDur: "0.46s",
+		opacity: .88
+	},
+	{
+		top: "40%",
+		dir: "left",
+		variant: "emerald",
+		scale: 1.76,
+		duration: "16.8s",
+		delay: "-12s",
+		bob: "15px",
+		tailDur: "0.48s",
+		opacity: .84
+	},
+	{
+		top: "46%",
+		dir: "right",
+		variant: "violet",
+		scale: 1.7,
+		duration: "15.8s",
+		delay: "-7s",
+		bob: "-13px",
+		tailDur: "0.45s",
+		opacity: .82
+	},
+	{
+		top: "51%",
+		dir: "left",
+		variant: "coral",
+		scale: 1.85,
+		duration: "17.2s",
+		delay: "-16s",
+		bob: "14px",
+		tailDur: "0.5s",
+		opacity: .86
+	},
+	{
+		top: "55%",
+		dir: "right",
+		variant: "koi",
+		scale: 1.74,
+		duration: "15.2s",
+		delay: "-10s",
+		bob: "-15px",
+		tailDur: "0.44s",
+		opacity: .88
+	},
+	{
+		top: "64%",
+		dir: "left",
+		variant: "gold",
+		scale: 1.66,
+		duration: "14.8s",
+		delay: "-3s",
+		bob: "12px",
+		tailDur: "0.42s",
+		opacity: .86
+	},
+	{
+		top: "70%",
+		dir: "right",
+		variant: "ruby",
+		scale: 1.84,
+		duration: "17s",
+		delay: "-17s",
+		bob: "-15px",
+		tailDur: "0.49s",
+		opacity: .85
+	},
+	{
+		top: "75%",
+		dir: "left",
+		variant: "violet",
+		scale: 1.72,
+		duration: "15.6s",
+		delay: "-5.5s",
+		bob: "13px",
+		tailDur: "0.45s",
+		opacity: .82
+	},
+	{
+		top: "80%",
+		dir: "right",
+		variant: "emerald",
+		scale: 1.65,
+		duration: "14.6s",
+		delay: "-11.5s",
+		bob: "-12px",
+		tailDur: "0.43s",
+		opacity: .84
+	},
+	{
+		top: "84%",
+		dir: "left",
+		variant: "koi",
+		scale: 1.82,
+		duration: "16.4s",
+		delay: "-8.5s",
+		bob: "14px",
+		tailDur: "0.48s",
+		opacity: .88
+	},
+	{
+		top: "89%",
+		dir: "right",
+		variant: "gold",
+		scale: 1.7,
+		duration: "15.4s",
+		delay: "-13s",
+		bob: "-12px",
+		tailDur: "0.44s",
+		opacity: .88
+	},
+	{
+		top: "41%",
+		dir: "right",
+		variant: "cyan",
+		scale: 1.78,
+		duration: "16s",
+		delay: "-4.2s",
+		bob: "-13px",
+		tailDur: "0.46s",
+		opacity: .85
 	}
 ];
 var BUBBLES = [
@@ -12474,6 +15629,20 @@ var FISH_PALETTES = {
 		fin: "#c084fc",
 		stripe: "#4c1d95",
 		glow: "drop-shadow(0 0 10px rgba(168,85,247,0.54))"
+	},
+	ruby: {
+		bodyStart: "#fecaca",
+		bodyEnd: "#dc2626",
+		fin: "#f87171",
+		stripe: "#7f1d1d",
+		glow: "drop-shadow(0 0 11px rgba(239,68,68,0.58))"
+	},
+	coral: {
+		bodyStart: "#fbcfe8",
+		bodyEnd: "#ec4899",
+		fin: "#f472b6",
+		stripe: "#9d174d",
+		glow: "drop-shadow(0 0 11px rgba(236,72,153,0.55))"
 	}
 };
 function SwimmingFishSvg({ variant, tailDur, gradId, flipped }) {
@@ -12506,7 +15675,11 @@ function SwimmingFishSvg({ variant, tailDur, gradId, flipped }) {
 			}) }),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
 				className: "animate-fish-tail",
-				style: { "--tail-dur": tailDur },
+				style: {
+					"--tail-dur": tailDur,
+					transformBox: "view-box",
+					transformOrigin: "16px 18px"
+				},
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 					d: "M17 18 L3 7 C6 14 6 22 3 29 Z",
 					fill: palette.fin,
@@ -13003,16 +16176,22 @@ function FloatingBackground() {
 					style,
 					className: `absolute select-none ${fish.dir === "right" ? "animate-swim-right" : "animate-swim-left"}`,
 					children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						style: { transform: `scale(${fish.scale})` },
-						children: /* @__PURE__ */ import_jsx_runtime.jsx(SwimmingFishSvg, {
-							variant: fish.variant,
-							tailDur: fish.tailDur,
-							gradId: `fish-grad-${index}`,
-							flipped: fish.dir === "left"
+						className: "origin-center scale-[0.82] sm:scale-100",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							style: { transform: `scale(${fish.scale})` },
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(SwimmingFishSvg, {
+								variant: fish.variant,
+								tailDur: fish.tailDur,
+								gradId: `fish-grad-${index}`,
+								flipped: fish.dir === "left"
+							})
 						})
 					})
 				}, `fish-${index}`);
 			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(SeaCreaturesLayer, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AmazonCreaturesLayer, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(ScubaDiversLayer, {}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				style: {
 					top: "2%",
@@ -13057,13 +16236,13 @@ function FloatingBackground() {
 				style: {
 					top: "64%",
 					left: 0,
-					"--sail-dur": "28s",
-					"--vessel-opacity": "0.88",
+					"--sail-dur": "26s",
+					"--vessel-opacity": "0.9",
 					animationDelay: "-3s"
 				},
 				className: "animate-sail-left absolute select-none",
 				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "origin-left scale-75 sm:scale-100",
+					className: "origin-left scale-[0.85] sm:scale-[1.28]",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(SharkSvg, {
 						gradId: "shark-grad-1",
 						tailDur: "0.52s",
@@ -13073,19 +16252,55 @@ function FloatingBackground() {
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				style: {
-					top: "28%",
+					top: "26%",
 					left: 0,
-					"--sail-dur": "38s",
-					"--vessel-opacity": "0.72",
+					"--sail-dur": "34s",
+					"--vessel-opacity": "0.78",
 					animationDelay: "-20s"
 				},
 				className: "animate-sail-right absolute select-none",
 				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "origin-left scale-[0.62] sm:scale-[0.82]",
+					className: "origin-left scale-[0.72] sm:scale-[1.08]",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(SharkSvg, {
 						gradId: "shark-grad-2",
 						tailDur: "0.58s",
 						flipped: false
+					})
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				style: {
+					top: "80%",
+					left: 0,
+					"--sail-dur": "30s",
+					"--vessel-opacity": "0.84",
+					animationDelay: "-14s"
+				},
+				className: "animate-sail-right absolute select-none",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "origin-left scale-[0.78] sm:scale-[1.18]",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(SharkSvg, {
+						gradId: "shark-grad-3",
+						tailDur: "0.54s",
+						flipped: false
+					})
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				style: {
+					top: "12%",
+					left: 0,
+					"--sail-dur": "38s",
+					"--vessel-opacity": "0.72",
+					animationDelay: "-27s"
+				},
+				className: "animate-sail-left absolute select-none",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "origin-left scale-[0.68] sm:scale-[1.02]",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(SharkSvg, {
+						gradId: "shark-grad-4",
+						tailDur: "0.6s",
+						flipped: true
 					})
 				})
 			})

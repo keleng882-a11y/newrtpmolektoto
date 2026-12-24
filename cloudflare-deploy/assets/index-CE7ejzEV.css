@@ -895,6 +895,10 @@
     flex-shrink: 0;
   }
 
+  .origin-center {
+    transform-origin: center;
+  }
+
   .origin-left {
     transform-origin: 0;
   }
@@ -925,8 +929,60 @@
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
 
-  .scale-\[0\.62\] {
-    scale: .62;
+  .scale-\[0\.7\] {
+    scale: .7;
+  }
+
+  .scale-\[0\.8\] {
+    scale: .8;
+  }
+
+  .scale-\[0\.65\] {
+    scale: .65;
+  }
+
+  .scale-\[0\.66\] {
+    scale: .66;
+  }
+
+  .scale-\[0\.68\] {
+    scale: .68;
+  }
+
+  .scale-\[0\.72\] {
+    scale: .72;
+  }
+
+  .scale-\[0\.74\] {
+    scale: .74;
+  }
+
+  .scale-\[0\.75\] {
+    scale: .75;
+  }
+
+  .scale-\[0\.76\] {
+    scale: .76;
+  }
+
+  .scale-\[0\.78\] {
+    scale: .78;
+  }
+
+  .scale-\[0\.82\] {
+    scale: .82;
+  }
+
+  .scale-\[0\.84\] {
+    scale: .84;
+  }
+
+  .scale-\[0\.85\] {
+    scale: .85;
+  }
+
+  .scale-\[0\.86\] {
+    scale: .86;
   }
 
   .scale-\[0\.97\] {
@@ -2303,11 +2359,6 @@
     letter-spacing: .16em;
   }
 
-  .tracking-\[0\.025em\] {
-    --tw-tracking: .025em;
-    letter-spacing: .025em;
-  }
-
   .tracking-tight {
     --tw-tracking: var(--tracking-tight);
     letter-spacing: var(--tracking-tight);
@@ -2514,10 +2565,6 @@
     color: var(--color-white);
   }
 
-  .uppercase {
-    text-transform: uppercase;
-  }
-
   .tabular-nums {
     --tw-numeric-spacing: tabular-nums;
     font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
@@ -2537,6 +2584,18 @@
 
   .opacity-80 {
     opacity: .8;
+  }
+
+  .opacity-85 {
+    opacity: .85;
+  }
+
+  .opacity-90 {
+    opacity: .9;
+  }
+
+  .opacity-92 {
+    opacity: .92;
   }
 
   .opacity-100 {
@@ -2908,10 +2967,6 @@
     color: var(--color-slate-500);
   }
 
-  .placeholder\:normal-case::placeholder {
-    text-transform: none;
-  }
-
   @media (hover: hover) {
     .hover\:-translate-y-0\.5:hover {
       --tw-translate-y: calc(var(--spacing) * -.5);
@@ -3132,12 +3187,95 @@
       scale: var(--tw-scale-x) var(--tw-scale-y);
     }
 
+    .sm\:scale-105 {
+      --tw-scale-x: 105%;
+      --tw-scale-y: 105%;
+      --tw-scale-z: 105%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
+
     .sm\:scale-\[0\.68\] {
       scale: .68;
     }
 
-    .sm\:scale-\[0\.82\] {
-      scale: .82;
+    .sm\:scale-\[0\.95\] {
+      scale: .95;
+    }
+
+    .sm\:scale-\[0\.96\] {
+      scale: .96;
+    }
+
+    .sm\:scale-\[0\.98\] {
+      scale: .98;
+    }
+
+    .sm\:scale-\[1\.0\] {
+      scale: 1;
+    }
+
+    .sm\:scale-\[1\.1\] {
+      scale: 1.1;
+    }
+
+    .sm\:scale-\[1\.02\] {
+      scale: 1.02;
+    }
+
+    .sm\:scale-\[1\.2\] {
+      scale: 1.2;
+    }
+
+    .sm\:scale-\[1\.04\] {
+      scale: 1.04;
+    }
+
+    .sm\:scale-\[1\.05\] {
+      scale: 1.05;
+    }
+
+    .sm\:scale-\[1\.06\] {
+      scale: 1.06;
+    }
+
+    .sm\:scale-\[1\.08\] {
+      scale: 1.08;
+    }
+
+    .sm\:scale-\[1\.12\] {
+      scale: 1.12;
+    }
+
+    .sm\:scale-\[1\.14\] {
+      scale: 1.14;
+    }
+
+    .sm\:scale-\[1\.15\] {
+      scale: 1.15;
+    }
+
+    .sm\:scale-\[1\.16\] {
+      scale: 1.16;
+    }
+
+    .sm\:scale-\[1\.18\] {
+      scale: 1.18;
+    }
+
+    .sm\:scale-\[1\.22\] {
+      scale: 1.22;
+    }
+
+    .sm\:scale-\[1\.24\] {
+      scale: 1.24;
+    }
+
+    .sm\:scale-\[1\.25\] {
+      scale: 1.25;
+    }
+
+    .sm\:scale-\[1\.28\] {
+      scale: 1.28;
     }
 
     .sm\:grid-cols-2 {
@@ -3652,8 +3790,98 @@
   will-change: transform, opacity;
 }
 
+@keyframes jellyPulseFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 92vh, 0) scale(.95, 1.04);
+  }
+
+  8% {
+    opacity: var(--creature-opacity, .85);
+  }
+
+  25% {
+    transform: translate3d(var(--drift-x, 18px), 62vh, 0) scale(1.06, .92);
+  }
+
+  50% {
+    transform: translate3d(calc(var(--drift-x, 18px) * -.5), 34vh, 0) scale(.95, 1.06);
+  }
+
+  75% {
+    transform: translate3d(var(--drift-x, 18px), 8vh, 0) scale(1.05, .93);
+  }
+
+  92% {
+    opacity: var(--creature-opacity, .85);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -18vh, 0) scale(.96, 1.03);
+  }
+}
+
+@keyframes seahorseBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(6deg);
+  }
+}
+
+@keyframes crabScuttle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+
+  25% {
+    transform: translate3d(var(--scuttle-x, 60px), -3px, 0) rotate(2deg);
+  }
+
+  50% {
+    transform: translate3d(calc(var(--scuttle-x, 60px) * 1.4), 0, 0) rotate(-2deg);
+  }
+
+  75% {
+    transform: translate3d(calc(var(--scuttle-x, 60px) * .5), -3px, 0) rotate(2deg);
+  }
+}
+
+@keyframes starSway {
+  0%, 100% {
+    transform: rotate(-8deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(8deg) scale(1.08);
+  }
+}
+
+.animate-jelly-float {
+  animation: jellyPulseFloat var(--creature-dur, 20s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-seahorse-bob {
+  animation: seahorseBob var(--creature-dur, 4.5s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-crab-scuttle {
+  animation: crabScuttle var(--creature-dur, 9s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-star-sway {
+  animation: starSway var(--creature-dur, 6s) ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-drift-tile, .animate-drift-orb, .animate-drift-pill, .animate-jackpot-sweep, .animate-jackpot-zoom, .animate-jackpot-rim, .animate-jackpot-sparkle, .animate-jackpot-coin, .animate-jackpot-bar, .animate-btn-sheen, .animate-swim-right, .animate-swim-left, .animate-fish-tail, .animate-bubble-rise, .animate-ship-rock, .animate-sail-right, .animate-sail-left {
+  .animate-drift-tile, .animate-drift-orb, .animate-drift-pill, .animate-jackpot-sweep, .animate-jackpot-zoom, .animate-jackpot-rim, .animate-jackpot-sparkle, .animate-jackpot-coin, .animate-jackpot-bar, .animate-btn-sheen, .animate-swim-right, .animate-swim-left, .animate-fish-tail, .animate-bubble-rise, .animate-ship-rock, .animate-sail-right, .animate-sail-left, .animate-jelly-float, .animate-seahorse-bob, .animate-crab-scuttle, .animate-star-sway {
     animation: none !important;
   }
 }
