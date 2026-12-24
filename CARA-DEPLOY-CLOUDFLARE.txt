@@ -1,0 +1,48 @@
+====================================================
+PANDUAN UPLOAD GITHUB -> CLOUDFLARE (100% SUKSES)
+====================================================
+
+Error sebelumnya:
+"Could not detect a directory containing static files"
+terjadi karena file "wrangler.toml" belum ikut terbawa
+ke repo GitHub.
+
+Sekarang sudah diperbaiki! Kamu bisa pakai SALAH SATU
+dari 2 cara di bawah:
+
+----------------------------------------------------
+CARA A — UPLOAD ISI FOLDER "cloudflare-deploy" KE GITHUB
+(PALING CEPAT & 100% BEBAS ERROR NPM)
+----------------------------------------------------
+1. Upload seluruh isi folder "cloudflare-deploy" ke root
+   repo GitHub kamu (WAJIB ikut sertakan):
+   - index.html
+   - wrangler.toml
+   - .assetsignore
+   - _headers
+   - _redirects
+   - assets/
+   - data/
+2. Di Cloudflare -> Workers & Pages -> newrtpmolektoto1
+   -> Settings -> Build:
+   - Build command : (KOSONGKAN)
+   - Deploy command: npx wrangler deploy
+3. Klik Retry / Save and Deploy -> SUKSES!
+
+----------------------------------------------------
+CARA B — UPLOAD SEMUA FILE PROJECT UTAMA KE GITHUB
+----------------------------------------------------
+1. Pastikan folder "cloudflare-deploy" dan file
+   "wrangler.toml" di root ikut ter-upload ke GitHub.
+2. Di Cloudflare -> Settings -> Build:
+   - Build command : (KOSONGKAN)
+   - Deploy command: npx wrangler deploy
+3. Klik Retry / Save and Deploy -> SUKSES!
+
+----------------------------------------------------
+CARA C — DRAG & DROP LANGSUNG (TANPA GITHUB / CMD)
+----------------------------------------------------
+Cloudflare -> Workers & Pages -> Create -> Pages ->
+Upload assets -> upload isi folder "cloudflare-deploy"
+-> Deploy site.
+====================================================

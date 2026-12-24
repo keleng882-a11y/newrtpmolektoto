@@ -1,0 +1,6 @@
+{
+  "name": "MOLEKTOTO RTP",
+  "description": "Cek persentase RTP berdasarkan Username / ID aktif dengan tampilan kartu game GOLDEN WEEK dan Chilli Gold.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
